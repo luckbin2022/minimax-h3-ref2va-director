@@ -74,7 +74,14 @@ select,input{font:inherit;max-width:100%;border:1px solid var(--line);padding:6p
 .picture p{font-size:14px;margin:3px 0;color:var(--dim)}
 .picture button{padding:5px 10px;font-size:13px}
 .thumb{aspect-ratio:1;display:grid;place-items:center;background:#e6eee9;color:var(--pine);font:600 13px system-ui;border-radius:8px;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:contain}
+.picture button.thumb{width:100%;padding:0;border:1px solid var(--line);cursor:zoom-in}
+.picture button.thumb:disabled{cursor:default;color:var(--dim)}
+.thumb img{width:100%;height:100%;min-height:0;object-fit:contain}
+#viewer{max-width:95vw;max-height:95vh;border:0;border-radius:12px;padding:14px;color:var(--pine)}
+#viewer::backdrop{background:#0d211fce}
+#viewer img{display:block;max-width:86vw;max-height:74vh;object-fit:contain;margin:auto}
+#viewer .row{margin-top:12px;overflow-wrap:anywhere}
+#viewer a{color:var(--pine);text-decoration:underline}
 .picture a{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
 .copytext{display:block;background:white;border:1px solid var(--line);padding:9px;margin-top:6px;white-space:pre-wrap}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -87,6 +94,11 @@ select,input{font:inherit;max-width:100%;border:1px solid var(--line);padding:6p
 </style>
 </head>
 <body>
+<script id="embedded-pictures" type="application/json">{}</script>
+<dialog id="viewer" aria-labelledby="viewer-label">
+ <img alt="">
+ <div class="row"><strong id="viewer-label"></strong><a download>下载原图</a><button type="button">关闭</button></div>
+</dialog>
 <textarea id="source" hidden># 报平安 · 单篇 · v01
 - 状态：示例
 - 模式：完整制作
@@ -333,7 +345,7 @@ N/A
 </textarea>
 <div class="layout">
  <aside>
-  <div class="brand"><span class="mark">H3</span>连戏导演 · 4.0</div>
+  <div class="brand"><span class="mark">H3</span>连戏导演 · 4.3</div>
   <div id="count">Ref2VA · 离线制作单</div>
   <nav aria-label="资产、场景与片段"></nav>
  </aside>
@@ -1567,9 +1579,51 @@ function proReview(card,item,onlyBoard) {
   const keys=['台词表','口型核查','重叠依据','参考复核','映射','主体锁','构图锁','导演审','摄影审','场记审','生成审','连续检查','成片复检','返修记录'];
   facts(reviews,f,keys.filter(k=>f[k]&&!(onlyBoard&&k==='映射')));
 }
+// The same entry can be shown in the asset list and in several Picture slots.
+function loadEmbedded(entry,data) {
+  if (!data || data.file!==entry.p.文件 || data.revision!==entry.p.修订 ||
+      !['image/png','image/jpeg','image/webp'].includes(data.mime) || typeof data.base64!=='string') return false;
+  try {
+    const raw=atob(data.base64);
+    if (!raw.length) return false;
+    const bytes=new Uint8Array(raw.length);
+    for (let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+    entry.url=URL.createObjectURL(new Blob([bytes],{type:data.mime}));
+    entry.embedded=true;
+    return true;
+  } catch {return false;}
+}
+function enlarge(entry) {
+  const dialog=document.getElementById('viewer');
+  const img=dialog.querySelector('img'),link=dialog.querySelector('a');
+  dialog.querySelector('strong').textContent=`${entry.id} · ${entry.p.文件} · ${entry.embedded?'内嵌原图':'临时预览'}`;
+  img.alt=entry.id+' '+entry.p.视角;
+  img.src=link.href=entry.url;
+  link.download=entry.p.文件;
+  dialog.querySelector('button').onclick=()=>dialog.close();
+  dialog.onclick=e=>{if (e.target===dialog) dialog.close();};
+  dialog.showModal();
+}
+function paintThumbnail(thumb,entry) {
+  thumb.disabled=true;
+  thumb.textContent='无预览';
+  if (!entry?.url) return;
+  thumb.textContent='';
+  const image=add(thumb,'img');
+  image.alt=entry.id+' '+entry.p.视角;
+  image.onload=()=>{if (image.isConnected) thumb.disabled=false;};
+  image.onerror=()=>{if (image.isConnected) thumb.textContent='无法读取';};
+  image.src=entry.url;
+}
 function thumbnail(box,entry) {
-  const thumb=add(box,'span','无预览','thumb');
-  if (entry) (entry.thumbs??=[]).push(thumb);
+  const thumb=add(box,'button',undefined,'thumb');
+  thumb.type='button';
+  if (entry) {
+    (entry.thumbs??=[]).push(thumb);
+    thumb.setAttribute('aria-label','放大并下载 '+entry.id);
+    thumb.onclick=()=>enlarge(entry);
+  }
+  paintThumbnail(thumb,entry);
 }
 function showPicture(parent,entry) {
   const {id,p,used}=entry;
@@ -1602,7 +1656,16 @@ function pictureOverview(header,project) {
     const list=all.filter(e=>status==='未挂图'?!e.used.size:e.p.状态===status);
     if (list.length) add(panel,'p',`${status} ${list.length} 张：`+list.map(e=>e.id).join('、'),'legend');
   }
-  add(panel,'p','选择同名图片，仅本页预览。不会上传、保存或改变核验状态；刷新即清空。','legend');
+  const embedded=JSON.parse(document.getElementById('embedded-pictures').textContent);
+  const loaded=all.filter(e=>loadEmbedded(e,embedded[e.id])).length;
+  if (loaded) add(panel,'p',`已内嵌 ${loaded} / ${all.length} 张原图 · 点击缩略图放大或下载。内嵌不代表核验或实传，分享报告会一并分享这些图片。`,'legend');
+  const stale=all.filter(e=>embedded[e.id]&&!e.embedded);
+  if (stale.length) add(panel,'p','内嵌图与文件名、修订或格式不符，请重建：'+stale.map(e=>e.id).join('、'),'issues');
+  if (loaded<all.length) previewMissing(panel,all.filter(e=>!e.embedded));
+  for (const entry of project.views) showPicture(panel,entry);
+}
+function previewMissing(panel,all) {
+  add(panel,'p','未内嵌的图可选择同名文件临时预览，刷新即清空。不会替换内嵌图、上传或改变核验状态。','legend');
   const picker=add(panel,'input');
   picker.type='file';picker.multiple=true;picker.accept='.png,.jpg,.jpeg,.webp';
   picker.setAttribute('aria-label','选择本地参考图片');
@@ -1620,18 +1683,10 @@ function pictureOverview(header,project) {
         entry.url=URL.createObjectURL(file);
         count++;
       }
-      for (const thumb of entry.thumbs||[]) {
-        thumb.textContent=entry.url?'':'无预览';
-        if (!entry.url) continue;
-        const image=add(thumb,'img');
-        image.alt=entry.id;
-        image.onerror=()=>{if (image.isConnected) thumb.textContent='无法读取';};
-        image.src=entry.url;
-      }
+      for (const thumb of entry.thumbs||[]) paintThumbnail(thumb,entry);
     }
     message.textContent=`按文件名匹配 ${count} 张，未匹配或重名 ${picker.files.length-count} 张。请人工检查画面。`;
   };
-  for (const entry of project.views) showPicture(panel,entry);
 }
 function manifest(card,item) {
   const {slots,confirmed,errors,tracks}=item.audit;
