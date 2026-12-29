@@ -1,0 +1,1738 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>H3 连戏制作单</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#19332f;--pine:#124942;--dim:#526763;--line:#d6dfd9;--accent:#a54121}
+body{margin:0;color:var(--ink);background:#f4f5ef;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,dl,dd,pre{margin:0}
+h1,h2,h3{line-height:1.4}
+h1{font:700 clamp(27px,3.3vw,42px)/1.4 Georgia,"Songti SC",SimSun,serif;margin:12px 0}
+h2{font-size:21px}h3{font-size:18px}
+button,a,summary{cursor:pointer}
+button{border:0;border-radius:7px;padding:10px 16px;font:inherit;font-size:14px;background:var(--pine);color:white}
+button:hover{background:#196458}
+:focus-visible{outline:3px solid #f49156;outline-offset:3px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1480px;margin:auto}
+aside{height:100vh;position:sticky;top:0;overflow:auto;background:#102f2d;color:#f8f7ef;padding:34px 18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;padding:0 9px}
+.mark{padding:6px 8px;background:#f39b69;color:#142f2c;border-radius:6px;font:bold 19px monospace}
+#count,.eyebrow,dt,.flag{font-size:13px;font-weight:600;letter-spacing:.04em}
+#count{color:#b4cec4;margin:15px 10px 25px;white-space:pre-line}
+nav a{display:block;color:#d6e8e3;text-decoration:none;padding:8px 12px;border-radius:6px;margin:3px 0;font-size:14px}
+nav a.scene{color:#ffb58b;font-weight:700;margin-top:16px;border-top:1px solid #39534d;border-radius:0;padding-top:15px}
+nav a.clip{padding-left:22px}
+nav a:hover,nav a[aria-current]{color:white;background:#285650;border-radius:6px}
+main{min-width:0;width:100%;max-width:1100px;padding:42px clamp(18px,4vw,60px) 80px;margin:auto}
+.eyebrow{color:var(--accent);letter-spacing:.11em}
+header p,footer{color:var(--dim);font-size:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.flag{padding:3px 11px;border-radius:6px;background:#e1efe7;color:#1e5945}
+.warn{background:#ffebd9;color:#933812}
+section,article{scroll-margin-top:18px;border:1px solid var(--line);border-radius:14px;margin:22px 0;background:white;padding:clamp(16px,2.4vw,28px)}
+section.scene{background:#e5eee7;border-color:#c8dacd}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+summary{font-weight:600;color:var(--pine)}
+dl{display:grid;grid-template-columns:60px minmax(0,1fr);gap:9px 12px;margin-top:15px}
+dt{color:var(--dim);line-height:2}
+.join{display:grid;grid-template-columns:1fr 1fr;border-radius:9px;overflow:hidden;margin-top:18px;background:#f0f3ef}
+.join>div{padding:13px 17px}
+.join>div+div{border-left:2px solid white;background:#e7f1ea}
+.join b{font-size:13px;color:var(--pine);display:block;margin-bottom:4px}
+.check{margin:16px 0;padding:10px 14px;background:#f7f6ef;border-left:3px solid #b49c69;font-size:14px}
+.check.warn{background:#fff0e1;border-color:#c3552c}
+.acting{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:9px}
+.acting dl{margin-top:10px}
+.review{margin:16px 0;padding:16px;border-radius:10px;background:#edf5ef;border:1px solid #c9dfd2}
+.review.warn{background:#fff4e9;border-color:#ecc6a3}
+.review strong{font-size:17px;font-variant-numeric:tabular-nums}
+.review p{color:inherit;font-size:14px;margin-top:6px}
+.scores{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.scores span{background:white;border-radius:5px;padding:3px 9px;font-size:13px}
+.tools{padding-top:16px;border-top:1px solid var(--line)}
+.tools strong{font-size:14px}.message{font-size:13px;color:var(--accent)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px 20px;border-radius:9px;line-height:1.85;font-size:14px;font-family:Consolas,"Microsoft YaHei",monospace;background:#f5f7f6;margin-top:10px}
+footer{border-top:1px solid var(--line);padding-top:15px}
+.plot{display:block;width:100%;max-width:640px;margin:14px auto;background:#fafbf8;border-radius:8px;border:1px solid var(--line)}
+.plot text{font:600 14px system-ui,sans-serif;paint-order:stroke;stroke:#fafbf8;stroke-width:4px;stroke-linejoin:round}
+.legend,.metric{font-size:13px;color:var(--dim);margin:8px 0}
+.metric{display:flex;gap:12px;flex-wrap:wrap;font-weight:600}
+.metric span{border-bottom:2px solid #82a198;padding:4px 0}
+.issues{background:#fff0e4;padding:12px 18px;margin:12px 0;border-left:3px solid var(--accent);color:#7b351e}
+.issues a{color:inherit;display:block}
+.track{overflow-x:auto}
+.track svg{max-width:none}
+.track p{margin-top:12px}
+select,input{font:inherit;max-width:100%;border:1px solid var(--line);padding:6px 10px;border-radius:6px;color:var(--pine);background:white}
+.pictures{margin:18px 0;padding:16px;border:1px solid #bfd5ca;border-radius:10px;background:#f7faf7}
+.picture{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:start;gap:14px;padding:13px 0;border-top:1px solid var(--line);margin-top:10px}
+.picture p{font-size:14px;margin:3px 0;color:var(--dim)}
+.picture button{padding:5px 10px;font-size:13px}
+.thumb{aspect-ratio:1;display:grid;place-items:center;background:#e6eee9;color:var(--pine);font:600 13px system-ui;border-radius:8px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.picture a{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+.copytext{display:block;background:white;border:1px solid var(--line);padding:9px;margin-top:6px;white-space:pre-wrap}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+@media(max-width:820px){
+ .layout{display:block}aside{height:auto;position:static;padding:16px}#count{margin:8px 10px}
+ nav{display:flex;gap:5px;overflow-x:auto}nav a,nav a.scene,nav a.clip{margin:0;white-space:nowrap;padding:7px 12px;border:0}
+ main{padding-top:24px}.join{grid-template-columns:1fr}.join>div+div{border:0;border-top:2px solid white}
+ pre{padding:14px;font-size:13px}dl{grid-template-columns:48px minmax(0,1fr);gap:8px}
+}
+</style>
+</head>
+<body>
+<textarea id="source" hidden># 最后一棒 · 单篇 · v01
+- 状态：示例
+- 模式：完整制作
+- 画幅：16:9
+- 原剧锁：["清早，检录棚。棚柱挡住陆桥半边身子，他右手横握一根黄色接力棒。","何苗左手握稳另一端，陆桥松开右手。何苗把棒收至腰前。","哨声一响，何苗迅速把接力棒举过头顶。"]
+- 本集原话：[]
+- 原剧节拍：[["B01","棚柱挡住陆桥半边身子"],["B02","右手横握一根黄色接力棒"],["B03","何苗左手握稳另一端"],["B04","陆桥松开右手"],["B05","何苗把棒收至腰前"],["B06","哨声一响"],["B07","何苗迅速把接力棒举过头顶"]]
+- 平台限制：{}
+- 媒体：[]
+- 审查方式：单助手分轮复核，原创虚构示例，无实拍。
+- 分镜评分：96
+- 评审结论：优秀。仅01段，先核镜2松手与镜3举棒的分界。
+- 说明：全部图片、文件名和挂图槽位均属假设，未出图或上传。无视频或音频参考，哨声为拟制场内音效。
+
+## 人物资产
+### C001 · 陆桥
+- 依据：棚柱挡住陆桥半边身子，他右手横握一根黄色接力棒。
+- 出现：01段镜1、2，镜3仍在西侧但出画。
+- 设定：拟定成年队员，寸头，墨绿短袖，右手握棒西端。
+- 表演档案：习惯看交接点，紧张时稳住前臂，生气也不抢动作；对方握稳才松肩，上限2级。
+- 声音档案：C001，全段静默，无音色素材。
+- 参考质检：示例：假设 C001-V02 可看清右袖及前臂，不借缺失的背面。
+- 图片 C001-V01：{"文件":"C001-V01_陆桥正面.png","修订":"r1","视角":"正面全身","版本":"绿队服","类型":"单图","状态":"待出图","提示词":"成年陆桥，寸头，墨绿圆领短袖、黑运动裤、白鞋，正面自然站立，双手空，鞋底完整，平视浅灰背景柔光写实。"}
+- 图片 C001-V02：{"文件":"C001-V02_陆桥右侧.png","修订":"r1","视角":"右侧站姿","版本":"绿队服","基准":"C001-V01","基准版":"C001-V01_陆桥正面.png@r1","类型":"单图","状态":"已有提示词","提示词":"依正面图固定成年陆桥的寸头和肩宽，墨绿圆领短袖、黑运动裤、白鞋。从人物右侧平视，站立朝画右，右前臂平伸至腰高，掌心空，袖口到手腕完整，灰底柔光写实。"}
+- 变化：右手持棒到空手，脚位不变。
+- 备料：假设先核正面再出右侧，棚柱遮挡由现场构图提供。
+
+### C002 · 何苗
+- 依据：何苗左手握稳另一端；何苗迅速把接力棒举过头顶。
+- 出现：01段镜1至3，镜2仅见腰部与前臂。
+- 设定：拟定成年队员，高马尾，白色短袖，左手接棒。
+- 表演档案：专注时盯住目标，急时先定住肩，发火时沉默。听哨才突然发力，强度上限3级。
+- 声音档案：C002，全段静默，无音色素材。
+- 参考质检：示例：假设 C002-V02 固定左侧轮廓，需复核马尾、袖长和空手可见面。
+- 图片 C002-V01：{"文件":"C002-V01_何苗正面.png","修订":"r1","视角":"正面全身","版本":"白队服","类型":"单图","状态":"待出图","提示词":"成年何苗，高马尾，白色短袖队服、藏蓝运动裤、灰鞋，正面站立全身含鞋底，手臂放松，浅灰背景，平视写实中性光。"}
+- 图片 C002-V02：{"文件":"C002-V02_何苗左侧.png","修订":"r1","视角":"左侧站姿","版本":"白队服","基准":"C002-V01","基准版":"C002-V01_何苗正面.png@r1","类型":"单图","状态":"已有提示词","提示词":"对照正面图固定成年何苗的下颌和高马尾，白色短袖、藏蓝运动裤、灰鞋。左侧平视全身，站立朝画左，左臂在近侧，手掌空，肩至手腕无遮挡，浅灰背景柔光写实。"}
+- 变化：左手空着、握棒、收棒，最后持棒过头；右手一直空。
+- 备料：假设基准核准后出左侧站姿图，三镜保持同侧，抬臂按正文。
+
+## 场景资产
+### S001 · 检录棚
+- 依据：清早，检录棚。棚柱挡住陆桥半边身子。
+- 出现：01段镜1至3。
+- 设定：拟定北侧灰布背墙，南口偏西一根蓝柱，东侧晨光；棚顶足够高。
+- 参考质检：示例：假设三张空景分别校对柱前、柱内和东位取景，不能拿柱外全景锁后两镜。
+- 图片 S001-V01：{"文件":"S001-V01_棚外.png","修订":"r1","视角":"南口全景","机位":"A","版本":"清早","类型":"单图","状态":"待出图","提示词":"16:9 清晨运动场检录棚写实空景，从南口外朝北平视，蓝柱在画左前景，北端灰布背墙，东侧柔光斜照红跑道地面，棚高四米，中部空旷，无人无器材。"}
+- 图片 S001-V02：{"文件":"S001-V02_棚内.png","修订":"r1","视角":"棚内腰高","机位":"B","版本":"清早","基准":"S001-V01","基准版":"S001-V01_棚外.png@r1","类型":"单图","状态":"已有提示词","提示词":"依南口空景固定灰布背墙与红跑道，16:9 写实检录棚，从蓝柱以北的中线腰高向北平拍，蓝柱在机后，灰布占背景大部，东侧晨光从画右照入，无人无物。"}
+- 图片 S001-V03：{"文件":"S001-V03_东位.png","修订":"r1","视角":"东位竖向留空","机位":"C","版本":"清早","基准":"S001-V01","基准版":"S001-V01_棚外.png@r1","类型":"单图","状态":"已有提示词","提示词":"参照南口全景的检录棚北端灰布与东侧晨光，16:9 写实空景，在棚内东半区朝北胸高略仰，灰布从下沿连续铺到高处，蓝柱在机后，上方留出举臂空间，无人无器材。"}
+- 变化：蓝柱固定，仅镜1前景可见；哨声从东侧画外传来。
+- 备料：假设以南口全景为基准，核准后补两张棚内空景。
+
+## 道具资产
+### P001 · 黄色接力棒
+- 依据：一根黄色接力棒。
+- 出现：01段三镜，始终一根。
+- 设定：拟定哑光黄色圆管，长约30厘米，两端各容一掌，中央留空。
+- 参考质检：示例：假设 P001-V01 只定单棒长度、颜色和粗细，不借握法。
+- 图片 P001-V01：{"文件":"P001-V01_黄棒.png","修订":"r1","视角":"横向侧面","版本":"完好","类型":"单图","状态":"待出图","提示词":"白底写实产品侧照，一根哑光黄色接力棒水平放置，圆管长30厘米、直径约4厘米，两端平齐，表面无字，完整轮廓，无手无其他物品。"}
+- 变化：西端由陆桥右手持有，短暂共持，东端改由何苗左手单持；全程横向。
+- 备料：假设只出完好侧面，握点由两侧袖色和动作区分。
+
+## S001 · 检录棚 / 清早
+- 分镜评分：96
+- 评审结论：优秀。01段把局部遮挡、换手和高速动作分别放在三镜，优先看哨响前的停顿。
+- 空间：两人沿东西轴相对而站。北墙灰布，南口蓝柱偏西，东侧进光，场外风声低。
+- 导演方案：赛前倒计时。镜1借蓝柱局部遮挡建立等候感，镜2越过柱的位置直看交接，镜3只留接棒者。把速度留给哨后的单人动作。
+- 布局：{"地标":{"蓝柱":[42,76],"灰布":[50,12],"跑道":[50,50]},"轴线":[[36,50],[64,50]],"光线":[[94,50],[50,50]],"机位":{"A":[50,94,50,50,"眼平"],"B":[50,72,50,50,"腰高"],"C":[64,69,64,50,"胸高略仰"]}}
+- 站位：陆桥在西朝东，何苗在东朝西，双脚均不移动；陆桥右手、何苗左手都在南侧。
+- 素材：假设六张挂图，另两张正面基准不挂。无音视频来源，无实际上传。
+
+### 01 · 哨响才举棒
+- 时长：9秒
+- 状态：示例
+- 资产：S001、C001、C002、P001；唯一一根接力棒。
+- 机位快照：{"A":[50,94,50,50,"眼平"],"B":[50,72,50,50,"腰高"],"C":[64,69,64,50,"胸高略仰"]}
+- 用图需求：[[1,"A","S001","南口全景","清早","空间"],[1,"A","C001","右侧站姿","绿队服","身份"],[1,"A","C002","左侧站姿","白队服","身份"],[1,"A","P001","横向侧面","完好","道具"],[2,"B","S001","棚内腰高","清早","空间"],[2,"B","C001","右侧站姿","绿队服","造型"],[2,"B","C002","左侧站姿","白队服","造型"],[2,"B","P001","横向侧面","完好","道具"],[3,"C","S001","东位竖向留空","清早","空间"],[3,"C","C002","左侧站姿","白队服","身份"],[3,"C","P001","横向侧面","完好","道具"]]
+- 挂图顺序：["S001-V01","S001-V02","S001-V03","C001-V02","C002-V02","P001-V01"]
+- 音视频挂载：[]
+- 参考快照：["S001-V01_棚外.png@r1","S001-V02_棚内.png@r1","S001-V03_东位.png@r1","C001-V02_陆桥右侧.png@r1","C002-V02_何苗左侧.png@r1","P001-V01_黄棒.png@r1"]
+- 映射：{"Subject 1":"S001","Subject 2":"C001","Subject 3":"C002","Subject 4":"P001"}
+- 主体锁：{"S001":["检录棚","灰布背墙"],"C001":["陆桥","墨绿短袖"],"C002":["何苗","白色短袖"],"P001":["黄色接力棒","哑光"]}
+- 参考复核：示例：全部图均是假设，须核蓝柱投影、左右袖色和横棒长度；不锁首尾帧。
+- 参考裁决：图1至3按镜序各管一个视点，棚柱不带进后两镜。图4和5定人和衣色，镜2只借袖型与前臂，舍弃空手姿势。图6只定一根黄棒，不复制出第二根。
+- 视点表：[[1,"A","南口外朝北平视",{"C001":"右侧站姿","C002":"左侧站姿"}],[2,"B","蓝柱以北的中线朝北平拍",{"C001":"右侧手部","C002":"左侧手部"}],[3,"C","东半区朝北略仰拍",{"C002":"左侧站姿"}]]
+- 声画轴：[[1,0,2,"运镜","A","摄影机固定在南口外",""],[1,0,0.6,"信息","S001","蓝色棚柱挡住半边身子","B01"],[1,0.6,1.4,"信息","C001","右手横握棒的西端","B02"],[1,1.4,2,"反应","C002","目光落在空着的东端",""],[2,2,6,"运镜","B","摄影机固定在蓝柱以北",""],[2,2,2.8,"动作","C002","左手向黄棒东端伸去",""],[2,2.8,3.6,"动作","C002","左手握稳黄棒东端","B03"],[2,3.8,4.5,"动作","C001","右手松开黄棒西端","B04"],[2,4.7,5.7,"动作","C002","左手把黄棒收至腰前","B05"],[3,6,9,"运镜","C","摄影机固定在棚内东半区",""],[3,6.4,6.7,"音效","S001","东侧画外响起一声短哨","B06"],[3,6.55,6.8,"反应","C002","视线从棒上抬到前方",""],[3,6.8,7.5,"动作","C002","左手迅速把黄棒举过头顶","B07"],[3,7.5,9,"表情","C002","下颌稍松",""]]
+- 动作锁：[[2,"C002","左手","P001","左手向黄棒东端伸去","掌心贴到棒身"],[2,"C002","左手","P001","左手握稳黄棒东端","两掌之间仍露出黄色棒身"],[2,"C001","右手","P001","右手松开黄棒西端","空掌退回画左"],[2,"C002","左手","P001","左手把黄棒收至腰前","棒身横停在白衣前"],[3,"C002","左手","P001","左手迅速把黄棒举过头顶","棒身横停在头顶上方"]]
+- 提示词分项：[20,15,14,9,8,10,9,5,5]
+- 提示词评语：镜1柱缘压近绿袖，空间扣1；镜2共持易误成抢棒，动作扣2；镜3上缘裁棒和哨前抢拍，镜头、时序各扣1。保住棒身中央露黄、哨前停稳和头顶留空。原剧顺序、参考、反应、静默及格式一致。
+- 提示词必改：无
+- 镜表：[[0,"A","A","双人全景","固定","蓝柱框左","持棒对站"],[2,"B","B","腰部近景","固定","两袖夹棒","接稳再松"],[6,"C","C","单人中景","固定","上方留空","闻哨举棒"]]
+- 镜头意图：镜1等效35毫米纳入近柱和双人，防柱缘吞掉握点；镜2等效50毫米让两掌间距可读，不拍指尖；镜3等效40毫米兼顾腰前与头顶，留足举棒高度，防高速出框。
+- 构图锁：[[1,"A","C001","左","画左穿墨绿短袖的 &lt;Subject 2&gt;"],[1,"A","C002","右","画右白色短袖、高马尾的 &lt;Subject 3&gt;"],[2,"B","C001","左","画左 &lt;Subject 2&gt; 的绿袖"],[2,"B","C002","右","画右露出 &lt;Subject 3&gt; 的白袖"]]
+- 衔接类型：开场
+- 入场状态：{"人物":{"C001":[36,50,"站东向","黄棒","空","P001","专注",2,"墨绿短袖"],"C002":[64,50,"站西向","陆桥","空","空","等待",1,"白色短袖"]},"物件":{"P001":"一根黄棒横在腰高，陆桥右手握西端，东端空"},"环境":"清晨东光，北墙灰布，风声低","未完":"无","动势":"两人脚掌踩实，陆桥右臂平稳，何苗左臂垂下，均闭口。"}
+- 出场状态：{"人物":{"C001":[36,50,"站东向","何苗","空","空","放松",1,"墨绿短袖"],"C002":[64,50,"站西向","前方","P001","空","振奋",3,"白色短袖"]},"物件":{"P001":"唯一黄棒横停在何苗头顶上方，左手握东端"},"环境":"清晨东光，北墙灰布，风声低","未完":"无","动势":"何苗双脚不离地，左臂上伸后制动，闭口呼气；陆桥右手空，留在原位。"}
+- 共持依据：镜2何苗左掌贴东端后握稳，3.6至3.8秒两端同时受支撑，陆桥松开才完成转交。
+- 物理核查：两人各握一端，靠整掌握持，空出中央；陆桥退手后才收棒，何苗左臂沿身前外侧上举，不碰脸、不换手。
+- 构图核查：16:9 镜1柱只遮陆桥躯干，镜2棒身居中，镜3预留上臂高度，下沿留字幕空隙。
+- 节奏复核：三镜有意固定。前景遮挡、整掌交接和单人高速各占一镜，靠景别变化引导视线。
+- 情绪节拍：陆桥松手后解除用力；何苗从等棒到听哨，举到顶点才升至3级。
+- 台词表：[]
+- 口型核查：无台词，两人闭口，哨声在画外，不给何苗吹哨口型。
+- 导演审：镜2若未等对方接稳就拉回，会读成争夺，留出共持平台再松。
+- 摄影审：镜1柱只压人不压棒，镜2机身已在柱北，镜3仍在人物轴南侧。
+- 场记审：镜2短暂共持容易错认归属，手与物扣5；镜3从腰前静止接起，不重复收棒。
+- 生成审：镜2用大色块与整掌分端，不依赖手指细节；镜3才有高速，不让蓝柱或另一人入镜。
+- 独立复审：通过：单助手示范，从原剧“哨声一响”倒查，是否还在共持时就举棒？镜2先见绿袖空掌退出，再见腰前停棒；镜3哨后才举。镜1柱挡身子，未遮住原持棒手。
+- 复审码：b989514f.9fb87824
+- 连续检查：[10,10,10,5,10,10,10,10,10,10]
+- 风险项：["遮挡","交接","高速动作"]
+- 降险方案：镜1若遮到握点就收窄柱缘；镜2保持两掌间露黄，不做指尖特写；镜3若棒拖影，延长上举并等量缩短末停，哨点不变。
+- 成片复检：未提供
+- 返修记录：无
+- 机位：A 在棚外朝北，B 在柱内腰高朝北，C 正对东位朝北略仰，三机均在轴南。
+- 运镜：三机固定，焦点依次给棒与双人、两掌之间、何苗及举棒平面。
+- 切换：开场立柱位，2秒趁伸手前切入柱内，6秒停棒后切向何苗，柱不移动。
+- 上段末态：开场
+- 本段起态：陆桥右手横握黄棒，何苗两手空，尚未接触。
+- 本段末态：何苗左手将唯一黄棒举过头顶并停住，陆桥已空手。
+- 表情设计：镜1何苗目光落向空端，陆桥的注意力由稳住的前臂体现；镜2不拍脸；镜3听哨抬眼，举稳后下颌松开。
+- 反应衔接：何苗接棒前看棒、接稳后仍看棒，第一次抬眼留到哨响；陆桥镜3留在画外。
+- 表情复核：通过：镜2不要求眉眼，镜3不抢哨。两人一静一动，不同步抬头。
+- 声音：风声贯穿；镜3只有一声短哨，无口令或配乐。
+- 检查：三镜均为同一根棒。遮挡结束才接触，交接结束才加速。
+- 分项：叙事15，空间20，镜头18，接戏18，动作15，声画10
+- 分镜评分：96
+- 必改：无
+- 评分依据：镜1前景可能压握点，构图扣2；镜2到镜3收棒末相可能被重复，接戏扣2。左右、受力与哨点均有依据。
+- 修改建议：试摆先看棚柱边界；剪接时用腰前静止的棒对位，保留哨前0.4秒静候。
+
+```text
+subject_definitions:
+&lt;Subject 1&gt; 是检录棚，北侧灰布背墙不动；&lt;Picture 1&gt; 给棚外蓝柱视点，&lt;Picture 2&gt; 给棚内腰高视点，&lt;Picture 3&gt; 给东位仰视背景。
+&lt;Subject 2&gt; 是 &lt;Picture 4&gt; 中留寸头、穿墨绿短袖的陆桥。
+&lt;Subject 3&gt; 是 &lt;Picture 5&gt; 中扎高马尾、穿白色短袖的何苗。
+&lt;Subject 4&gt; 是 &lt;Picture 6&gt; 中唯一一根哑光黄色接力棒，长约三掌。
+
+summary:
+[reference generation] 9秒。在 &lt;Subject 1&gt; 先隔柱看到 &lt;Subject 2&gt; 持有 &lt;Subject 4&gt;，切近看 &lt;Subject 3&gt; 接稳，再单拍她听哨举棒。
+
+retention_analysis:
+&lt;Subject 1&gt;（[Shot 1]、[Shot 2]、[Shot 3]）：fully_preserved - 保留灰布背墙和晨光，蓝柱只在棚外视点可见。
+&lt;Subject 2&gt;（[Shot 1]、[Shot 2]）：fully_preserved - 保留墨绿短袖和右前臂轮廓。
+&lt;Subject 3&gt;（[Shot 1]、[Shot 2]、[Shot 3]）：fully_preserved - 保留白色短袖，露脸时保留高马尾与左侧轮廓。
+&lt;Subject 4&gt;（[Shot 1]、[Shot 2]、[Shot 3]）：fully_preserved - 保留单根黄棒的长度、色泽和粗细。
+
+detailed_description:
+16:9 写实运动短片，晨光从画右照进棚里，灰布背景柔和，两人全程闭口。
+[Shot 1] 在 &lt;Subject 1&gt;，摄影机固定在南口外朝北平视，双人全景。画左穿墨绿短袖的 &lt;Subject 2&gt; 站在西侧朝右，被前景蓝色棚柱挡住半边身子，右前臂从柱边露出。&lt;Subject 4&gt; 横在腰高，&lt;Subject 2&gt; 右手横握棒的西端。画右白色短袖、高马尾的 &lt;Subject 3&gt; 站在东侧朝左，双臂垂下，目光落在空着的东端。
+[Shot 2] At 00:02.000, 切至 &lt;Subject 1&gt; 棚内，摄影机固定在蓝柱以北的中线朝北平拍，腰部近景，柱子在机后。画左 &lt;Subject 2&gt; 的绿袖下，右手仍横握 &lt;Subject 4&gt; 西端，画右露出 &lt;Subject 3&gt; 的白袖。&lt;Subject 3&gt; 左手向黄棒东端伸去，掌心贴到棒身。&lt;Subject 3&gt; 左手握稳黄棒东端，两掌之间仍露出黄色棒身。停一瞬，&lt;Subject 2&gt; 右手松开黄棒西端，空掌退回画左。随后 &lt;Subject 3&gt; 左手把黄棒收至腰前，棒身横停在白衣前。
+[Shot 3] At 00:06.000, 切至 &lt;Subject 1&gt; 灰布背墙前，摄影机固定在棚内东半区朝北略仰拍，单人中景，上方留出举臂空间。画面中央的 &lt;Subject 3&gt; 仍朝左站着，低头看腰前横停的 &lt;Subject 4&gt;，左手握东端，右臂垂下。第6.4秒，东侧画外响起一声短哨。&lt;Subject 3&gt; 视线从棒上抬到前方。&lt;Subject 3&gt; 左手迅速把黄棒举过头顶，棒身横停在头顶上方。&lt;Subject 3&gt; 下颌稍松，保持举棒姿势。
+
+overall_soundscape:
+棚外风声低而连续，棚内略有回响。
+
+non_diegetic_music:
+N/A
+```
+</textarea>
+<div class="layout">
+ <aside>
+  <div class="brand"><span class="mark">H3</span>连戏导演 · 4.0</div>
+  <div id="count">Ref2VA · 离线制作单</div>
+  <nav aria-label="资产、场景与片段"></nav>
+ </aside>
+ <main><noscript>请启用 JavaScript 或阅读同版 Markdown 制作单。</noscript></main>
+</div>
+<script>
+'use strict';
+const main = document.querySelector('main'), nav = document.querySelector('nav');
+const source = document.getElementById('source').value.replace(/\r\n?/g,'\n');
+const categories = ['人物资产','场景资产','道具资产'];
+function add(parent,tag,text,cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  parent.appendChild(node);
+  return node;
+}
+function parse(text) {
+  const groups = [];
+  let project, group, item, lines = null;
+  for (const line of text.split('\n')) {
+    if (lines) {
+      if (line === '```') { item.prompt = lines.join('\n'); lines = null; }
+      else lines.push(line);
+      continue;
+    }
+    const title = /^(#{1,3}) (.+)$/.exec(line);
+    if (title) {
+      item = {title:title[2],fields:Object.create(null),items:[]};
+      if (title[1]==='#') project = item;
+      if (title[1]==='##') {group=item; groups.push(group);}
+      if (title[1]==='###') group.items.push(item);
+    } else if (line==='```text' && item) {
+      if (item.prompt!==undefined) throw Error('同一片段出现多个提示词块');
+      lines = [];
+    } else if (item && line.startsWith('- ')) {
+      const pos = line.indexOf('：');
+      if (pos<3) throw Error('制作单字段须使用全角冒号');
+      const key = line.slice(2,pos);
+      if (Object.hasOwn(item.fields,key)) throw Error(item.title+' 重复字段：'+key);
+      item.fields[key] = line.slice(pos+1).trim();
+    } else if (line.trim() && !line.startsWith('<!--')) {
+      throw Error('制作单有无法解析的行：'+line.slice(0,36));
+    }
+  }
+  if (lines || !project || !groups.length) throw Error('尚未填入完整制作单，或代码块未闭合');
+  return {project,groups};
+}
+function facts(parent,fields,names) {
+  const list = add(parent,'dl');
+  for (const name of names) {
+    add(list,'dt',name);
+    add(list,'dd',fields[name] || '未填写');
+  }
+}
+function flag(parent,value) {
+  add(parent,'span',value || '未标状态',value==='定稿'?'flag':'flag warn');
+}
+const headings = ['subject_definitions','summary','retention_analysis','detailed_description','overall_soundscape','non_diegetic_music'];
+const clean = s=>typeof s==='string' && s.trim() && !/^(待核|未填写|待补|待评|待定|未知)$/.test(s.trim());
+const record = o=>o!==null && typeof o==='object' && !Array.isArray(o);
+const duration = f=>Number((f['时长']||'').replace(/秒$/,''));
+const equal = (a,b)=>record(a)&&record(b)
+  ? Object.keys(a).length===Object.keys(b).length && Object.keys(a).every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]))
+  : JSON.stringify(a)===JSON.stringify(b);
+function data(fields,key,errors,object=false) {
+  try {
+    const v=JSON.parse(fields[key]);
+    if (object ? record(v) : Array.isArray(v)) return v;
+  } catch {}
+  errors.push(key+' 缺失或 JSON 格式错误');
+  return object ? {} : [];
+}
+function promptErrors(text='',info) {
+  const errors=[];
+  const names=[...text.matchAll(/^([a-z_]+):$/gm)].map(m=>m[1]);
+  const [prefix,definitions,summary,retention,body,sound,music]=text.split(/^[a-z_]+:$/m);
+  if (prefix || !equal(names,headings) || ![definitions,summary,retention,body,sound,music].every(clean))
+    return ['六字段须完整、非空、依次各出现一次'];
+  const instructions=text.replace(/<d>.*?<\/d>/gs,'');
+  if (/主体与参考来源|任务前缀与中文概述|逐个标签的保留关系|风格与逐镜描述|配乐或 N\/A|X\.XX|Shot N|\[Language\]|待填写|待补充|占位符|```|[CPST]\d{3,}(?:-V\d+)?\b/.test(instructions))
+    errors.push('含占位文本、内部编号或围栏');
+  if (![definitions,summary,retention,body.replace(/<d>.*?<\/d>/gs,'')].every(s=>/\p{Script=Han}/u.test(s)))
+    errors.push('请核对中文正文');
+  const tasks=summary.trim().match(/^\[([a-z +]+)\]/)?.[1].split(' + ')||[];
+  if (!tasks.length || new Set(tasks).size!==tasks.length || tasks.some(t=>!['reference generation','keyframe completion','video editing','video continuation','audio reference','audio reuse'].includes(t)))
+    errors.push('任务前缀缺失、重复或不规范');
+  const labels=s=>[...s.matchAll(/<(Subject|Picture|Video|Audio) ([1-9]\d*)>/g)].map(x=>x[1]+' '+x[2]);
+  const leading=s=>[...s.matchAll(/^<(Subject|Picture|Video|Audio) ([1-9]\d*)>/gm)].map(x=>x[1]+' '+x[2]);
+  const defined=leading(definitions), kept=leading(retention), sources=labels(definitions);
+  if (!defined.length || new Set(defined).size!==defined.length || !equal([...defined].sort(),kept.sort())) errors.push('独立定义与保留分析未一一对应');
+  if (defined.some(k=>!labels(summary+body+sound+music).includes(k))) errors.push('存在正文未使用的独立定义');
+  if (defined.some(k=>k.startsWith('Subject ')&&!labels(body).includes(k))) errors.push('主体只在摘要或声音出现，镜头正文缺少主体');
+  if (/\(S\d+\)/.test(retention)) errors.push('保留分析不可使用声源号');
+  if (!/\p{Script=Han}/u.test(body.split('[Shot 1]')[0])) errors.push('首镜前缺画幅、风格和光线说明');
+  if (!labels(definitions).some(k=>/^(Picture|Audio|Video) /.test(k))) errors.push('Ref2VA 缺实际参考来源，纯文字只能交草稿');
+  if (tasks.some(t=>t.startsWith('video '))&&!defined.some(k=>k.startsWith('Video '))) errors.push('视频编辑或续接缺源片');
+  if (tasks.includes('keyframe completion')&&!defined.some(k=>k.startsWith('Picture '))) errors.push('指定关键帧缺独立图片定义');
+  if (tasks.some(t=>t.startsWith('audio '))&&!defined.some(k=>k.startsWith('Audio '))) errors.push('音频任务缺独立音轨定义');
+  for (const line of retention.trim().split('\n')) {
+    if (!line.trim()) continue;
+    const marker=line.startsWith('<Audio ')?/\b(fully_copy|partially_copy|reference|weak_reference)\b/:/\b(fully_preserved|partially_preserved|attribute_transfer|weak_reference)\b/;
+    if (!marker.test(line)) errors.push('保留关系标记缺失或类型错误');
+  }
+  if (/<(?:Subject|Picture|Audio|Video)\b(?! [1-9]\d*>)/.test(text)) errors.push('素材标签语法错误');
+  for (const id of new Set(labels(text))) {
+    if (!(id.startsWith('Subject ')?defined:sources).includes(id)) errors.push('未定义 '+id);
+    if (info && !clean(info.mapping[id])) errors.push('未映射 '+id);
+  }
+  const stated=summary.match(/(\d+(?:\.\d+)?)\s*秒/);
+  const limit=info?.seconds??Number(stated?.[1]);
+  if (!(limit>=4&&limit<=15)) errors.push('未声明有效片长');
+  if (info) {
+    const map=info.mapping;
+    for (const key of Object.keys(map)) if (!sources.includes(key)) errors.push('映射未引用 '+key);
+    for (const line of definitions.trim().split('\n')) {
+      const [subject,...refs]=labels(line);
+      const matches=k=>String(map[k]).split('+').includes(map[subject]);
+      if (subject?.startsWith('Subject ') && (!refs.length||refs.some(k=>!/^(Picture|Video) /.test(k)||!matches(k))))
+        errors.push(subject+' 与素材来源不一致');
+    }
+    for (const slot of info.slots||[]) {
+      const independent=slot.uses.some(u=>['首帧','末帧','关键帧','构图'].includes(u[5]));
+      if (defined.includes(slot.name)!==independent) errors.push(slot.name+' 独立定义与用图用途不符');
+      if (slot.uses.some(u=>['首帧','末帧','关键帧'].includes(u[5]))&&!tasks.includes('keyframe completion'))
+        errors.push(slot.name+' 目标帧缺关键帧任务');
+    }
+    for (const type of ['Picture','Video','Audio']) {
+      const slots=Object.keys(map).filter(k=>k.startsWith(type+' '));
+      if (slots.some((_,i)=>!slots.includes(type+' '+(i+1)))) errors.push(type+' 上传编号不连续');
+    }
+    if (!stated || Number(stated[1])!==info.seconds) errors.push('概述时长与制作单不符');
+  }
+  const cuts=[...body.matchAll(/^\[Shot (\d+)\]([^\n]*)/gm)];
+  if (info) {
+    info.shotText=cuts.map((m,i)=>body.slice(m.index,cuts[i+1]?.index));
+    checkReferenceRoles(info,definitions,tasks,retention,body,sound,music,errors);
+  }
+  if (!cuts.length || cuts.length!==(body.match(/\[Shot /g)||[]).length || (info && cuts.length!==info.shots.length))
+    errors.push('镜头数量或镜号换行有误');
+  let previous=-1;
+  cuts.forEach((m,i)=>{
+    const at=m[2].match(/^ At (\d\d):([0-5]\d)\.(\d{3}),/);
+    const time=!i?0:at?Number(at[1])*60+Number(at[2])+Number(at[3])/1000:NaN;
+    if (m[1]!==String(i+1) || (!i && /^\s*At\b/.test(m[2])) || !(time>previous) || time>=limit ||
+        (info && Math.abs(time-info.shots[i]?.[0])>.0001))
+      errors.push('镜号、切点或时间范围错误：'+m[0].slice(0,28));
+    previous=time;
+  });
+  if ([...retention.matchAll(/\[Shot (\d+)\]/g)].some(m=>+m[1]<1 || +m[1]>cuts.length)) errors.push('保留分析引用不存在的镜号');
+  if (/<d>|<\/d>/.test(sound+music+summary+definitions+retention)) errors.push('台词只能在详细描述中出现');
+  const speeches=[...body.matchAll(/<d>\[[^\]\n]+\]\s*([^<]*(?:<(?:scenetrans|cutoff)>[^<]*)*)<\/d>/g)];
+  if ((body.match(/<\/?d>/g)||[]).length!==speeches.length*2 || (info && speeches.length!==info.lines.length)) errors.push('台词块数量或格式不符');
+  let last=0;
+  if (info) speeches.forEach((m,i)=>{
+    const lead=body.slice(last,m.index), line=info.lines[i];
+    last=m.index+m[0].length;
+    if (!Array.isArray(line) || m[1].replace(/<(scenetrans|cutoff)>/g,'')!==line[7]) errors.push('对白原文不符：第'+(i+1)+'句');
+    if (!Array.isArray(line)) return;
+    const [who,voice]=line;
+    if (!m[0].startsWith('<d>['+(line[9]??'Chinese')+']')) errors.push('对白语言标签与台词表不符：第'+(i+1)+'句');
+    const markers=m[1].match(/<(scenetrans|cutoff)>/g)||[];
+    const kind=line[10]??'完整', left=['跨中','跨入'].includes(kind),right=['跨中','跨出'].includes(kind);
+    if (left&&!/(声音|声线|音频|对白|话音|语音|歌声|说话声).{0,10}(连续|不断|不停|不中断|延续|接续|连贯)|不间断|无缝接/.test(lead))
+      errors.push('跨切后须明写声音连续：第'+(i+1)+'块');
+    if (markers.length!==Number(left)+Number(right)+Number(kind==='截断')||
+        (left&&!m[1].startsWith('<scenetrans>'))||(right&&!m[1].endsWith('<scenetrans>'))||
+        (kind==='截断'&&!m[1].endsWith('<cutoff>'))) errors.push('跨切或截断标记与台词表不符：第'+(i+1)+'句');
+    const cue=lead.match(/第(\d+(?:\.\d+)?)秒[^。！？\n]*$/);
+    if (cue&&Math.abs(Number(cue[1])-line[2])>.01) errors.push('发声时点与台词表不符：第'+(i+1)+'句');
+    if (/开场第一秒[^。！？\n]*$/.test(lead)&&line[2]>=1) errors.push('开场发声与台词表时窗不符');
+    const shotIndex=cuts.filter(c=>c.index<m.index).length-1;
+    if (line[2]<info.shots[shotIndex]?.[0] || line[3]>(info.shots[shotIndex+1]?.[0]??info.seconds))
+      errors.push('对白不在对应镜头时间窗：第'+(i+1)+'句');
+    const speaker=[...lead.matchAll(/(?:<(Subject \d+)>\s*)?\((S\d+)\)/g)].pop();
+    const delivery=lead.slice(speaker?.index??0);
+    if (line[6]==='出镜'&&/(嘴唇紧闭|闭口不动|嘴唇不动|不张嘴|双唇紧闭)(?![^。！？]*(?:张嘴|张口|启唇|分开))[^。！？]{0,18}(说|喊|问|回答)/.test(delivery))
+      errors.push('闭口与出镜发声冲突：'+who);
+    for (const t of info.tracks.filter(t=>t.role==='音色'&&t.link===who&&t.shots.includes(shotIndex+1))) {
+      if (!delivery.includes('<'+t.name+'>')) errors.push('说话人缺本镜音色引用：'+who+' '+t.name);
+    }
+    for (const t of info.tracks.filter(t=>t.role==='音色'&&delivery.includes('<'+t.name+'>'))) {
+      if (!info.tracks.some(r=>r.name===t.name&&r.role==='音色'&&r.link===who&&r.shots.includes(shotIndex+1)))
+        errors.push(t.name+' 用到了未授权的说话人或镜号：'+who);
+    }
+    if (line[6]==='复用' ? !lead.includes('<'+voice+'>') :
+        speaker?.[2]!==voice || (speaker?.[1] ? info.mapping[speaker[1]]!==who : line[6]==='出镜'||Object.keys(info.mapping).some(k=>k.startsWith('Subject ')&&info.mapping[k]===who)))
+      errors.push('说话人绑定不符：第'+(i+1)+'句');
+    if (line[6]==='画外'&&!/画外|镜外|电话|门外|场外/.test(lead)) errors.push('画外对白须标声源位置');
+    if (line[6]==='出镜'&&!info.visible?.get(shotIndex+1)?.has(who)) errors.push('出镜说话人不在本镜视点表：'+who);
+  });
+  return errors;
+}
+function validFields(text) {return !promptErrors(text).length;}
+function promptBox(card,text,status) {
+  if (!text) {add(card,'p','缺少提示词，先补齐本段资料。','check warn');return;}
+  const tools = add(card,'div',undefined,'row tools');
+  add(tools,'strong',validFields(text)?'中文六段式 · 基础结构完整':'提示词异常 · 请核对原稿');
+  const msg = add(tools,'span','','message');
+  msg.setAttribute('role','status');
+  const button = add(tools,'button',status==='草稿'?'复制本段草稿':'复制本段提示词');
+  const pre = add(card,'pre',text);
+  bindCopy(button,pre,msg,'已复制本段正文');
+}
+function bindCopy(button,pre,msg,success) {
+  pre.tabIndex = 0;
+  button.addEventListener('click',async()=>{
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      msg.textContent = success;
+    } catch {
+      pre.hidden=false;
+      pre.focus({preventScroll:true});
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      msg.textContent = '已选中，请按 Ctrl+C / ⌘C 或长按复制';
+    }
+  });
+}
+function anchor(card,title,cls) {
+  card.id = 'part-'+(nav.children.length+1);
+  add(nav,'a',title,cls).href = '#'+card.id;
+}
+const weights = {叙事:15,空间:20,镜头:20,接戏:20,动作:15,声画:10};
+function actingStatus(fields) {
+  const result = (fields['表情复核']||'').match(/^(通过|建议调整|必须修改|待核|不适用)：\s*\S/);
+  if (!result) return '待核';
+  if (['必须修改','不适用'].includes(result[1])) return result[1];
+  return fields['表情设计'] && fields['反应衔接'] ? result[1] : '待核';
+}
+function possible(value,max) {
+  let totals=new Set([0]);
+  for (let n=0;n<max;n+=5) totals=new Set([...totals].flatMap(x=>[x,x+3,x+5]));
+  return totals.has(value);
+}
+function grade({fields,audit}) {
+  const parts = (fields['分项']||'').split(/[，,]/).map(s=>s.trim());
+  const values = Object.keys(weights).map((key,i)=>{
+    const match = parts[i]?.match(new RegExp('^'+key+'\\s*(\\d+)$'));
+    return match ? Number(match[1]) : NaN;
+  });
+  const valid = parts.length===values.length && values.every((v,i)=>possible(v,Object.values(weights)[i]));
+  const usable = ['机位','运镜','切换','本段起态','本段末态'].every(k=>clean(fields[k]));
+  const seconds=duration(fields);
+  const acting = actingStatus(fields);
+  const score = !audit?.boardStale && valid && usable && seconds>=4 && seconds<=15 && acting!=='待核' ? values.reduce((a,b)=>a+b,0) : null;
+  const required = fields['必改'];
+  const must = !!audit?.boardErrors?.length || seconds<4 || seconds>15 || acting==='必须修改' || (!!required && required!=='无');
+  const complete = [required,fields['评分依据'],fields['修改建议']].every(clean);
+  return {score,values,must,complete};
+}
+const riskCost={多人同屏:10,精细手部:10,交接:10,遮挡:10,高速动作:15,抢话:10,复杂运镜:10,动作过密:15,参考冲突:20};
+const point=p=>Array.isArray(p) && p.length>=2 && p.slice(0,2).every(v=>Number.isFinite(v)&&v>=0&&v<=100);
+const samePlace=(a,b)=>point(a)&&point(b)&&equal(a.slice(0,2),b.slice(0,2));
+function checkState(state,a,fields,assets) {
+  if (!record(state.人物)||!record(state.物件)||!clean(state.环境)||!clean(state.未完)) {
+    a.errors.push('现场台账缺项'); return false;
+  }
+  const held=new Set();
+  for (const [id,p] of Object.entries(state.人物)) {
+    if (!assets.has(id) || !id.startsWith('C') || !point(p) || ![2,3,4,5,6,8].every(i=>clean(p[i])) ||
+        !Number.isInteger(p[7]) || p[7]<0 || p[7]>5) {
+      a.errors.push(id+' 站位、手别或情绪数据有误');return false;
+    }
+    for (const prop of p.slice(4,6)) {
+      if (prop==='空') continue;
+      if (!Object.hasOwn(state.物件,prop)) a.errors.push(id+' 手中物件未登记：'+prop);
+      if (held.has(prop) && !clean(fields.共持依据)) a.errors.push(prop+' 多手同时持有，缺共持依据');
+      held.add(prop);
+    }
+  }
+  for (const id of Object.keys(state.物件)) if (!assets.has(id)||!id.startsWith('P')||!clean(state.物件[id])) a.errors.push('道具台账错误 '+id);
+  return true;
+}
+function checkSpeech(a,fields,assets) {
+  const voices=new Map(), spoken=[];
+  a.lines.forEach((line,i)=>{
+    if (!Array.isArray(line)) {a.errors.push('台词表格式错误');return;}
+    const [who,s,start,end,rate,pause,kind,words,measured]=line;
+    if (!['出镜','画外','旁白','复用'].includes(kind) || !clean(words) || ![start,end,rate,pause].every(Number.isFinite) ||
+        start<0 || end<=start || end>a.seconds || rate<=0 || pause<0 || (measured!=null && !(Number.isFinite(measured)&&measured>0))||
+        !clean(line[9]??'Chinese')||!['完整','跨入','跨出','跨中','截断'].includes(line[10]??'完整')) {
+      a.errors.push('第'+(i+1)+'句时窗或语速错误');return;
+    }
+    if (kind!=='复用') {
+      if (!assets.has(who)||!who.startsWith('C')) a.errors.push('台词角色不存在：'+who);
+      if (!voices.has(who)) voices.set(who,'S'+(voices.size+1));
+      if (voices.get(who)!==s) a.errors.push(who+' 说话人编号漂移');
+    } else if (!/^Audio \d+$/.test(s)||s!==who||!a.mapping[s]) a.errors.push('复用音轨未绑定');
+    if (spoken.length && start<spoken.at(-1)[2]) a.errors.push('台词未按实际发声排序');
+    for (const other of spoken) if (start<other[3] && end>other[2]) {
+      a.flags.add('抢话');
+      if (other[0]===who || !clean(fields.重叠依据)) a.errors.push('台词窗重叠：'+s);
+    }
+    spoken.push(line);
+    const need=measured??(Array.from(words.replace(/[\p{P}\p{Z}\s]/gu,'')).length/rate+pause);
+    a.timing.push(`${who} ${s} · ${kind} · ${start}–${end} 秒 · ${measured?'实测':'估算'} ${need.toFixed(2)} 秒 / 可用 ${(end-start).toFixed(2)} 秒`);
+    if (need>end-start+.001) a.errors.push(`${s} 台词超时，拆段或重新分配停顿`);
+  });
+  a.spoken=[];
+  let open=null;
+  for (const r of spoken) {
+    const kind=r[10]??'完整',left=['跨入','跨中'].includes(kind),right=['跨出','跨中'].includes(kind);
+    if (left!==!!open || (open&&(r[0]!==open[0]||r[1]!==open[1]||r[2]!==open[3]||
+        (r[9]??'Chinese')!==(open[9]??'Chinese')||!a.shots.some(s=>s?.[0]===r[2]))))
+      a.errors.push('跨切两半必须同人、同语言并在切点相接');
+    if (kind==='截断'&&r[3]!==a.seconds) a.errors.push('只有片尾可截断对白');
+    if (left&&open) a.spoken.at(-1)[1]+=r[7];
+    else a.spoken.push([r[0],r[7]]);
+    open=right?r:null;
+  }
+  if (open) a.errors.push('对白跨切缺少后半句');
+}
+function checkLayout(group) {
+  const errors=[], map=data(group.fields,'布局',errors,true);
+  const path=line=>Array.isArray(line)&&line.length===2&&line.every(point)&&!samePlace(...line);
+  if (!record(map.地标)||!record(map.机位)||!path(map.轴线)||!path(map.光线)||
+      !Object.values(map.地标).every(point)||!Object.values(map.机位).every(p=>point(p)&&point(p.slice(2))&&clean(p[4])&&!samePlace(p,p.slice(2)))) {
+    errors.push('布局坐标、轴线、光向或机位不完整');
+    group.layout=null;
+  } else group.layout=map;
+  return errors;
+}
+function checkShots(a,f,history,prev) {
+  const cameras=a.map?.机位||{};
+  if (!a.shots.length) a.errors.push('缺镜表');
+  let last=-1;
+  for (const s of a.shots) {
+    if (!Array.isArray(s)||s.length!==7||!Number.isFinite(s[0])||s[0]<=last||s[0]>=a.seconds||
+        (last<0 && s[0]!==0)||!s.slice(1).every(clean)||![s[1],s[2]].every(id=>Object.hasOwn(cameras,id))) {
+      a.errors.push('镜表切点、机位或镜头说明无效');continue;
+    }
+    last=s[0];
+    const start=cameras[s[1]],end=cameras[s[2]];
+    if (!a.first) a.first=start;
+    a.last=end;
+    if (s[4]==='固定'&&!samePlace(start,end)) a.errors.push('固定机位出现位置变化');
+    const [p,q]=a.map.轴线;
+    const side=r=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+    const prior=history.at(-1);
+    if ((side(start)*side(end)<0 || (prior?.map===a.map && side(prior.end)*side(start)<0))&&!reviewed(f.过轴依据))
+      a.errors.push('疑似无过渡越轴，请核实主轴和过轴依据');
+    history.push({s,map:a.map,end});
+    if (history.length>5) history.shift();
+    if (history.length>=3) {
+      for (const [i,label] of [[3,'景别'],[4,'运镜'],[5,'构图'],[6,'表演动作']])
+        if (history.slice(-3).every(h=>h.s[i]===s[i])) a.warnings.add('连续三镜相同'+label+'，核对保留动机');
+    }
+    const seq=history.slice(-4).map(h=>h.s[1]);
+    if (seq.length===4 && seq[0]===seq[2] && seq[1]===seq[3] && seq[0]!==seq[1]) a.warnings.add('连续 ABAB，检查反打动机');
+  }
+  if (prev?.last&&a.first&&(prev.map===a.map||f.衔接类型==='连续')) {
+    const p=prev.last,q=a.first,dist=Math.hypot(p[0]-q[0],p[1]-q[1]);
+    const z=f.高度换位?data(f,'高度换位',a.errors):[];
+    const raised=p[4]!==q[4]&&z.slice(0,2).length===2&&z.slice(0,2).every(Number.isFinite)&&Math.abs(z[1]-z[0])>=.5&&concrete(z[2]);
+    const bearing=r=>Math.atan2(r[3]-r[1],r[2]-r[0]);
+    const angle=Math.acos(Math.max(-1,Math.min(1,Math.cos(bearing(p)-bearing(q)))))*180/Math.PI;
+    a.cameraChange=`跨段平移 ${dist.toFixed(2)} 格 · 拍摄方向差 ${angle.toFixed(1)}°`+(raised?' · 高度换位 '+z[2]:'');
+    if (dist<2&&!raised) a.errors.push('相邻段机位重合或仅微挪，须换真实视点');
+    else if (angle<15&&!raised) a.warnings.add('拍摄方向相近，复核透视和遮挡变化，避免跳切');
+  }
+}
+const pictureStates=['已有提示词','待出图','已出图','已核验'];
+const revision=p=>p?.文件+'@'+p?.修订;
+const viewKey=(root,angle,version)=>JSON.stringify([root,angle,version]);
+const concrete=s=>clean(s)&&!/(待填写|待补充|同上|占位符)/.test(s);
+function registerPictures(project,assets,errors) {
+  const pictures=project.pictures=new Map(), views=new Map(), files=new Set(), prompts=new Set();
+  for (const [root,item] of [['T',project],...assets]) {
+    const f=item.fields, tail=root==='T';
+    item.views=[];
+    if ('图片提示词' in f||'视图变体' in f) errors.push(root+' 请将旧图片提示词拆为逐图记录');
+    for (const key of Object.keys(f).filter(k=>k.startsWith('图片 '))) {
+      const id=key.slice(3), owner=id.split('-')[0];
+      if (!/^[CSPT]\d{3,}-V\d{2,}$/.test(id)||pictures.has(id)||(tail?owner[0]!=='T':owner!==root)) {
+        errors.push('图号重复、格式或归属错误：'+id);continue;
+      }
+      const p=data(f,key,errors,true);
+      if (!/^r[1-9]\d*$/.test(p.修订)) errors.push(id+' 缺修订号');
+      const entry={id,root:owner,p,used:new Set()};
+      pictures.set(id,entry);
+      item.views.push(entry);
+      const filename=String(p.文件).toLowerCase();
+      if (!clean(p.文件)||!/^([^<>:"/\\|?*\x00-\x1f]+)\.(png|jpe?g|webp)$/.test(filename)||files.has(filename))
+        errors.push(id+' 文件名无效或重复');
+      files.add(filename);
+      const v=viewKey(owner,p.视角,p.版本);
+      if (!concrete(p.视角)||!concrete(p.版本)||views.has(v)) errors.push(id+' 视角或版本缺失、重复');
+      else views.set(v,entry);
+      if (!pictureStates.includes(p.状态)||(p.状态==='已核验'&&!reviewed(p.核验))) errors.push(id+' 状态错误或缺核验依据');
+      if (tail) {
+        if (p.类型!=='尾帧'||pictureStates.indexOf(p.状态)<2||!concrete(p.来源)||!clean(p.来源段)||p.提示词||
+            !clean(p.关联)||p.关联.split('+').some(k=>!assets.has(k))) errors.push(id+' 尾帧需真实来源段、截帧文件及有效关联');
+      } else {
+        if (!['单图','三视图'].includes(p.类型)||(p.类型==='单图'&&/三视图|多图拼贴/.test(p.视角))) errors.push(id+' 单图与三视图类型错误');
+        if (p.关联!==undefined&&(!clean(p.关联)||!p.关联.split('+').includes(owner)||p.关联.split('+').some(k=>!assets.has(k))))
+          errors.push(id+' 共用来源须包含主资产且限已登记根号');
+        if (owner[0]==='S'&&p.类型==='单图'&&!clean(p.机位)) errors.push(id+' 缺场景机位');
+        if (!(pictureStates.indexOf(p.状态)>=2&&concrete(p.来源))&&
+            (!concrete(p.提示词)||!/\p{Script=Han}/u.test(p.提示词))) errors.push(id+' 缺独立中文图片提示词');
+        if (clean(p.提示词)) {
+          const text=p.提示词.replace(/\s/g,'');
+          if (prompts.has(text)) errors.push(id+' 图片提示词重复，请明确区分角度、状态或复用同一图号');
+          prompts.add(text);
+        }
+      }
+    }
+    if (!tail&&!item.views.length&&!concrete(f.免图原因)) errors.push(root+' 缺逐图记录或免图原因');
+  }
+  for (const {id,p,root} of pictures.values()) {
+    if (!Object.hasOwn(p,'基准')) continue;
+    const base=pictures.get(p.基准);
+    if (!base||base.root!==root||base.id===id||base.p.基准||base.p.类型!=='单图') errors.push(id+' 基准图无效');
+    else {
+      if (p.基准版!==revision(base.p)) pictures.get(id).stale=true;
+      if (pictureStates.indexOf(p.状态)>=2&&base.p.状态!=='已核验') errors.push(id+' 已出图但基准未核验');
+    }
+  }
+  return views;
+}
+function checkPictures(item,project,views,prev,onlyBoard) {
+  const {audit:a,fields:f}=item, errors=a.delivery;
+  const planning=onlyBoard||f.状态==='示例';
+  a.number=item.title.match(/^\d+/)?.[0];
+  const roots=new Set(f.资产?.match(/[CSP]\d{3,}/g)||[]);
+  const cameras=new Set(a.shots.filter(Array.isArray).flatMap(s=>s.slice(1,3)));
+  const snapshot=data(f,'机位快照',errors,true);
+  if (Object.keys(snapshot).length!==cameras.size||[...cameras].some(c=>!Object.hasOwn(snapshot,c)||!equal(snapshot[c],a.map?.机位[c])))
+    errors.push('机位快照已变化，请重新核对视角与挂图');
+  if ('上传' in f||'音视频上传' in f||Object.keys(a.mapping).some(k=>!/^Subject [1-9]\d*$/.test(k))) errors.push('请移除旧上传文字和手填媒体映射');
+  const needs=data(f,'用图需求',errors), order=data(f,'挂图顺序',errors);
+  const exempt=f.免挂===undefined?{}:data(f,'免挂',errors,true);
+  const shotExempt=f.免挂镜头===undefined?{}:data(f,'免挂镜头',errors,true);
+  const wanted=new Map(), covered=new Set(), shots=new Set();
+  for (const u of needs) {
+    if (!Array.isArray(u)||u.length!==6||!Number.isInteger(u[0])||!u.slice(1).every(concrete)) {
+      errors.push('用图需求格式错误');continue;
+    }
+    const [n,c,root,angle,version,use]=u, shot=a.shots[n-1];
+    if (!Array.isArray(shot)||!shot.slice(1,3).includes(c)) errors.push(`镜${n} 用图机位与镜表不符`);
+    if (!['空间','身份','前景','造型','道具','首帧','关键帧','末帧','构图','状态参考'].includes(use)) errors.push(`镜${n} 用途错误：${use}`);
+    shots.add(n);
+    if (!root.startsWith('T')) {
+      if (!roots.has(root)) errors.push('本段未列用图资产 '+root);
+      covered.add(root);
+    }
+    const entry=views.get(viewKey(root,angle,version));
+    if (!entry) {errors.push(`镜${n} 缺图：${root} ${angle} / ${version}`);continue;}
+    const {id,p}=entry;
+    if (entry.stale) errors.push(id+' 基准换版，派生图须重验');
+    if (root.startsWith('C')&&['身份','前景'].includes(use)&&a.views.get(n+'|'+c)?.[root]!==angle)
+      errors.push(`镜${n} ${id} 与视点表可见面不符`);
+    if (p.类型==='三视图') errors.push(id+' 三视图不能替代独立角度');
+    if (root.startsWith('S')&&p.机位!==c) errors.push(id+' 场景视图机位不符');
+    if (root.startsWith('T')&&(!prev?.number||p.来源段!==prev.number||use!=='状态参考'||String(p.关联).split('+').some(k=>!roots.has(k))))
+      errors.push(id+' 只能引用紧邻上段尾帧作为本段主体状态参考');
+    if (!wanted.has(id)) wanted.set(id,[]);
+    wanted.get(id).push(u);
+    entry.used.add(item);
+  }
+  a.shots.forEach((_,i)=>{
+    if (!shots.has(i+1)&&!concrete(shotExempt[i+1])) errors.push(`镜${i+1} 缺用图需求或免挂镜头说明`);
+  });
+  for (const n of Object.keys(shotExempt)) if (!/^[1-9]\d*$/.test(n)||+n>a.shots.length||shots.has(+n)) errors.push(`镜${n} 免挂镜头与镜表或用图冲突`);
+  for (const root of roots) if (!covered.has(root)&&!concrete(exempt[root])) errors.push(root+' 缺用图或免挂原因');
+  for (const root of Object.keys(exempt)) if (!roots.has(root)||covered.has(root)) errors.push(root+' 免挂与用图冲突');
+  if (new Set(order).size!==order.length) errors.push('挂图顺序重复，同一文件只挂一次');
+  for (const id of wanted.keys()) if (!order.includes(id)) errors.push('挂图顺序漏图 '+id);
+  a.slots=order.map((id,i)=>{
+    const name='Picture '+(i+1), entry=project.pictures.get(id), p=entry?.p;
+    if (!entry||!wanted.has(id)) errors.push(name+' 未登记或与需求不符：'+id);
+    if (entry) {
+      a.mapping[name]=p.关联||entry.root;
+      if (!planning&&p.状态!=='已核验') errors.push(id+' 尚未核验：'+p.状态);
+    }
+    return {name,id,entry,uses:wanted.get(id)||[]};
+  });
+  a.confirmed=false;
+  if (f.实传文件!==undefined) {
+    const actual=data(f,'实传文件',errors);
+    a.confirmed=equal(actual,a.slots.map(s=>s.entry?.p.文件))&&a.slots.every(s=>pictureStates.indexOf(s.entry?.p.状态)>=2);
+    if (!a.confirmed) errors.push('实传文件与挂图顺序或出图状态不符');
+  } else if (order.length&&!planning) errors.push('尚未确认实传文件顺序');
+}
+const promptWeights={剧本:20,参考:15,空间:15,镜头:10,动作:10,表演:10,时序:10,声音口型:5,格式:5};
+function checkReferenceRoles(a,definitions,tasks,retention,body,sound,music,errors) {
+  const wanted=new Set();
+  for (const slot of a.slots) for (const use of slot.uses) {
+    const frame=['首帧','末帧','关键帧'].includes(use[5]);
+    wanted.add(frame?'keyframe completion':'reference generation');
+    if ((frame||use[5]==='构图')&&!a.shotText[use[0]-1]?.includes('<'+slot.name+'>'))
+      errors.push(slot.name+' 构图或目标帧未在指定镜头生效');
+  }
+  for (const {name,role,link,shots} of a.tracks) {
+    const tag='<'+name+'>',audio=name.startsWith('Audio '),reuse=['复用','整轨'].includes(role);
+    wanted.add(audio?(reuse?'audio reuse':'audio reference'):role==='续接'?'video continuation':role==='编辑'?'video editing':'reference generation');
+    const def=definitions.split('\n').find(t=>t.startsWith(tag));
+    const keep=retention.split('\n').find(t=>t.startsWith(tag))||'';
+    const standalone=!['动作','外观'].includes(role);
+    const sameSlot=a.tracks.filter(t=>t.name===name);
+    const independent=sameSlot.some(t=>!['动作','外观'].includes(t.role));
+    if (!!def!==independent) errors.push(name+' 独立定义与挂载用途不符');
+    if (audio) {
+      const marker=role==='整轨'?/\bfully_copy\b/:sameSlot.some(t=>t.role==='复用')?/\bpartially_copy\b/:/\b(weak_reference|reference)\b/;
+      if (role==='整轨'&&sameSlot.length>1) errors.push(name+' 整轨完全复用不能混用其他职责');
+      if (!marker.test(keep)) errors.push(name+' 声音保留关系与用途不符');
+      if (role==='音色') {
+        const speech=a.lines.find(l=>l?.[0]===link),subject=Object.keys(a.mapping).find(k=>k.startsWith('Subject ')&&a.mapping[k]===link);
+        if (!speech||!def?.includes((subject?'<'+subject+'> ':'')+'('+speech[1]+')')) errors.push(name+' 音色与人物、声源号不符');
+      }
+    }
+    for (const n of shots) {
+      const shot=a.shotText[n-1]||'';
+      if (standalone&&!shot.includes(tag)&&!(audio&&role!=='音色'&&(sound+music).includes(tag))) errors.push(`镜${n} 未落实 ${name}`);
+      if (!standalone&&!definitions.split('\n').some(line=>line.startsWith('<Subject ')&&line.includes(tag)&&shot.includes(line.split('>')[0]+'>')))
+        errors.push(`镜${n} 未落实视频主体 ${name}`);
+    }
+  }
+  if (!equal([...wanted].sort(),[...tasks].sort())) errors.push('任务前缀与实际参考用途不一致');
+  for (const [key,id] of Object.entries(a.mapping)) {
+    if (!key.startsWith('Subject ')) continue;
+    const keep=retention.split('\n').find(t=>t.startsWith('<'+key+'>'))||'';
+    const numbers=[...keep.matchAll(/\[Shot (\d+)\]/g)].map(m=>+m[1]);
+    a.shotText.forEach((text,i)=>{
+      const shown=text.includes('<'+key+'>');
+      if (a.visible.get(i+1)?.has(id)&&!shown) errors.push(`镜${i+1} 缺少可见主体 ${key}`);
+      if (numbers.includes(i+1)&&!shown) errors.push(`镜${i+1} 与 ${key} 保留分析不符`);
+      if (shown&&!numbers.includes(i+1)) errors.push(`${key} 保留分析漏列镜${i+1}`);
+    });
+  }
+}
+function registerMedia(project,errors) {
+  const media=project.media=new Map();
+  const limits=project.limits=project.fields.平台限制?data(project.fields,'平台限制',errors,true):{};
+  if (Object.keys(limits).length&&!concrete(limits.来源)) errors.push('平台限制缺核实来源');
+  for (const [k,v] of Object.entries(limits)) {
+    if (k==='来源') continue;
+    if (/^(图片|视频|音频)格式$/.test(k)) {
+      if (!Array.isArray(v)||!v.length||!v.every(clean)) errors.push(k+' 应为格式数组');
+    } else if (!['图片数','视频数','音频数','总素材数','视频秒','音频秒','提示字数'].includes(k)||!Number.isFinite(v)||v<0) errors.push('平台限制未识别或无效：'+k);
+  }
+  const list=project.fields.媒体?data(project.fields,'媒体',errors):[];
+  const names=new Set([...project.pictures.values()].map(e=>String(e.p.文件).toLowerCase()));
+  for (const m of list) {
+    if (!record(m)||!/^([VA])\d{3,}$/.test(m.编号)||media.has(m.编号)||!clean(m.文件)||!/^([^<>:"/\\|?*\x00-\x1f]+)\.[a-z0-9]+$/i.test(m.文件)||
+        !/^r[1-9]\d*$/.test(m.修订)||!Number.isFinite(m.时长)||m.时长<=0||!['待核','已核验'].includes(m.状态)||
+        (m.状态==='已核验'&&!reviewed(m.核验))) {errors.push('媒体编号、文件、时长或核验信息错误：'+m?.编号);continue;}
+    const file=m.文件.toLowerCase();
+    if (names.has(file)&&!m.源视频) errors.push('媒体文件重复 '+m.文件);
+    if (!m.源视频) names.add(file);
+    media.set(m.编号,m);
+  }
+  for (const m of media.values()) if (m.源视频) {
+    const v=media.get(m.源视频);
+    if (!m.编号.startsWith('A')||!v?.编号.startsWith('V')||v.文件!==m.文件||m.时长>v.时长||m.源视频版!==revision(v)) errors.push(m.编号+' 同步音轨来源或版本不符');
+  }
+}
+function checkMedia(a,f,project,voices,onlyBoard) {
+  const errors=a.delivery,limits=project.limits;
+  const rows=data(f,'音视频挂载',errors),seen=new Set(),slots=new Map(),count={图片:a.slots.length,视频:0,音频:0};
+  const checkFile=(kind,m)=>{
+    const types=limits[kind+'格式'];
+    if (Array.isArray(types)&&!types.includes(String(m.文件).split('.').pop().toLowerCase())) errors.push(m.文件+' 格式超出平台限制');
+    if (m.时长>limits[kind+'秒']) errors.push(m.编号+' 时长超出平台限制');
+  };
+  for (const s of a.slots) if (s.entry) checkFile('图片',s.entry.p);
+  a.tracks=[];
+  for (const row of rows) {
+    if (!Array.isArray(row)||row.length!==7) {errors.push('音视频挂载格式错误');continue;}
+    const [id,start,end,role,link,shots,scope]=row,m=project.media.get(id);
+    const key=JSON.stringify(row.slice(0,6));
+    if (!m||seen.has(key)) {errors.push('音视频未登记或职责重复 '+id);continue;}
+    seen.add(key);
+    const audio=id[0]==='A',kind=audio?'音频':'视频';
+    const roles=audio?['音色','声音参考','复用','整轨']:['动作','外观','运镜','结构','编辑','续接'];
+    if (![start,end].every(Number.isFinite)||start<0||start>=end||end>m.时长||!roles.includes(role)||!concrete(scope)||
+        !clean(link)||(link!=='全段'&&link.split('+').some(k=>!(f.资产||'').match(/[CSP]\d{3,}/g)?.includes(k)))||
+        (['动作','外观'].includes(role)&&link==='全段')||(role==='音色'&&!/^C\d{3,}$/.test(link))||
+        !Array.isArray(shots)||!shots.length||shots.some(n=>!Number.isInteger(n)||n<1||n>a.shots.length)) {
+      errors.push(id+' 来源区间、用途、主体、镜号或保留范围错误');continue;
+    }
+    if (role==='整轨'&&(start!==0||end!==m.时长||end!==a.seconds)) errors.push(id+' 整轨必须完整覆盖目标片长');
+    if (!onlyBoard&&f.状态!=='示例'&&m.状态!=='已核验') errors.push(id+' 音视频待核');
+    if (role==='音色') {
+      const prior=voices.get(link);
+      if (prior&&prior!==id&&!reviewed(f.换声依据)) errors.push(link+' 音色来源变化，缺换声依据');
+      voices.set(link,id);
+      if (!voices.has(id)) voices.set(id,[]);
+      const ranges=voices.get(id);
+      if (ranges.some(r=>r.link!==link&&r.start<end&&start<r.end)) errors.push(id+' 同一音色区间不能绑定不同人物');
+      ranges.push({start,end,link});
+    }
+    checkFile(m.源视频?'视频':kind,m);
+    if (!slots.has(id)) slots.set(id,(audio?'Audio ':'Video ')+(++count[kind]));
+    const name=slots.get(id);
+    a.mapping[name]=[...new Set([a.mapping[name],link].filter(Boolean).join('+').split('+'))].join('+');
+    a.tracks.push({name,m,start,end,role,link,shots,scope});
+  }
+  const sources=[...slots.keys()].map(id=>project.media.get(id));
+  if (rows.length||f.实传音视频!==undefined) {
+    if ((f.状态!=='示例'&&!onlyBoard||f.实传音视频!==undefined)&&!equal(data(f,'实传音视频',errors),sources.map(m=>m.文件))) errors.push('实传音视频与挂载顺序不符');
+  }
+  const snapshot=[...a.slots.map(s=>revision(s.entry?.p)),...sources.map(revision)];
+  if (!equal(data(f,'参考快照',errors),snapshot)) errors.push('参考快照与当前素材版本或顺序不符，请重验');
+  if (!onlyBoard&&!snapshot.length) errors.push('没有可供 Ref2VA 使用的参考素材');
+  if (!reviewed(f.参考裁决)) errors.push('参考冲突或保留范围待核');
+  for (const [kind,v] of Object.entries(count)) if (v>limits[kind+'数']) errors.push(kind+'数量超出平台限制');
+  if (a.slots.length+new Set(a.tracks.map(t=>t.m.文件)).size>limits.总素材数) errors.push('总素材数超出平台限制');
+}
+function crosses(p,q,box) {
+  let lo=0,hi=1;
+  for (const i of [0,1]) {
+    const d=q[i]-p[i];
+    if (!d) {if (p[i]<box[i]||p[i]>box[i+2]) return false;continue;}
+    const t=(box[i]-p[i])/d,u=(box[i+2]-p[i])/d;
+    lo=Math.max(lo,Math.min(t,u));hi=Math.min(hi,Math.max(t,u));
+  }
+  return lo<=hi;
+}
+function projectCast(a,n,c,faces,positions) {
+  const camera=a.map?.机位[c];
+  if (!camera) return;
+  const [x,y,tx,ty]=camera,dx=tx-x,dy=ty-y,rows=[];
+  for (const [id,face] of Object.entries(faces)) {
+    const p=positions[id];
+    if (!point(p)) {a.errors.push(`镜${n} ${id} 缺站位`);continue;}
+    const px=p[0]-x,py=p[1]-y,depth=px*dx+py*dy;
+    if (depth<=0) {a.errors.push(`镜${n} ${id} 位于机位后方或同点`);continue;}
+    const lateral=(dx*py-dy*px)/depth;
+    rows.push({id,lateral,depth,face});
+    const facing=String(p[2]).match(/(?:坐|站|面朝|朝|^)([东西南北])向?$/)?.[1];
+    if (!facing) continue;
+    const [u,v]=({东:[1,0],西:[-1,0],北:[0,-1],南:[0,1]})[facing];
+    const side=v*px-u*py,front=-u*px-v*py;
+    if ((/左[侧前后]/.test(face)&&side>0)||(/右[侧前后]/.test(face)&&side<0)||
+        (/后过肩|背面|后背/.test(face)&&front>0)||(/正面|[左右]前/.test(face)&&front<0))
+      a.errors.push(`镜${n} ${id} 可见面与朝向冲突：${face}`);
+  }
+  rows.sort((r,s)=>r.lateral-s.lateral);
+  a.screen.set(n+'|'+c,rows.map(r=>r.id));
+  const depthGroups=new Map();
+  for (const row of rows) {
+    if (!depthGroups.has(row.depth)) depthGroups.set(row.depth,[]);
+    depthGroups.get(row.depth).push(row.id);
+  }
+  const order=[...depthGroups].sort(([v],[w])=>v-w).map(([,ids])=>ids.join(' ≈ '));
+  if (rows.length) a.projections.push(`镜${n} ${c} · 从左到右：${rows.map(r=>r.id+' '+r.face).join(' → ')}；由近到远：${order.join(' → ')}`);
+}
+function checkDirecting(a,f,assets,beats) {
+  a.views=new Map();a.visible=new Map();a.projections=[];a.cues=[];a.screen=new Map();a.travel=0;
+  const routes=f.机路?data(f,'机路',a.errors,true):{};
+  const boxes=a.map?.禁行区??[];
+  const boxOK=Array.isArray(boxes)&&boxes.every(b=>point(b)&&point(b.slice(2))&&b[0]<b[2]&&b[1]<b[3]&&clean(b[4]));
+  a.barriers=boxOK?boxes:[];
+  a.routes=[];
+  if (!boxOK) a.errors.push('禁行区格式错误');
+  if (!concrete(a.from.动势)||!concrete(a.to.动势)) a.errors.push('缺入场或出场动势');
+  for (const row of data(f,'视点表',a.errors)) {
+    if (!Array.isArray(row)||![4,5].includes(row.length)) {a.errors.push('视点表格式错误');continue;}
+    const [n,c,phrase,faces,overrides={}]=row,s=a.shots[n-1],key=n+'|'+c;
+    if (!Number.isInteger(n)||!Array.isArray(s)||!s.slice(1,3).includes(c)||a.views.has(key)||!concrete(phrase)||!record(faces)||!record(overrides)||
+        Object.entries(faces).some(([id,v])=>!assets.has(id)||!id.startsWith('C')||!concrete(v))) {a.errors.push('视点表机位、可见面或人物错误：'+key);continue;}
+    a.views.set(key,faces);
+    if (!a.visible.has(n)) a.visible.set(n,new Set());
+    for (const id of Object.keys(faces)) a.visible.get(n).add(id);
+    a.cues.push([n,phrase,'机位']);
+    const end=c!==s[1]&&n===a.shots.length;
+    const positions=end?{...a.to.人物}:{...a.from.人物};
+    for (const id of Object.keys(faces)) if (!overrides[id]&&(!positions[id]||
+        (n>1||c!==s[1])&&!end&&!equal(a.from.人物?.[id]?.slice?.(0,3),a.to.人物?.[id]?.slice?.(0,3)))) a.errors.push(`镜${n} ${id} 请补中途站位`);
+    projectCast(a,n,c,faces,{...positions,...overrides});
+  }
+  const events=a.events=[],motion=new Set(),content=new Set();
+  let last=-1;
+  for (const e of data(f,'声画轴',a.errors)) {
+    if (!Array.isArray(e)||e.length!==7) {a.errors.push('声画轴格式错误');continue;}
+    const [n,t,u,kind,who,text,beat]=e,s=a.shots[n-1];
+    if (!Number.isInteger(n)||!Array.isArray(s)||![t,u].every(Number.isFinite)||t<last||t<s[0]||u<=t||u>(a.shots[n]?.[0]??a.seconds)||
+        !['运镜','动作','表情','音效','信息','反应'].includes(kind)||!concrete(text)||typeof beat!=='string'||
+        (kind==='运镜'?who!==s[1]:!assets.has(who)||!f.资产?.includes(who))) {a.errors.push(`镜${n} 声画轴时窗、主体或证据错误：${text}`);continue;}
+    last=t;
+    if (kind==='运镜') {
+      motion.add(n);
+      if (s[4]==='固定'&&/推近|拉远|跟拍|环绕|摇摄|移动机位/.test(text)) a.errors.push(`镜${n} 固定与运镜相冲突`);
+    } else content.add(n);
+    if (kind!=='运镜'&&who.startsWith('C')&&['表情','动作','反应'].includes(kind)) {
+      const faces=[...new Set(s.slice(1,3))].map(c=>a.views.get(n+'|'+c)?.[who]).filter(Boolean);
+      if (!faces.length) a.errors.push(`镜${n} ${who} 可见动作缺入画依据`);
+      if (kind==='表情'&&faces.every(v=>/背面|后过肩|手部|背影/.test(v))&&/眼|眉|嘴|唇|眨|泪/.test(text))
+        a.errors.push(`镜${n} ${who} 遮挡下看不清面部表演`);
+    }
+    if (beat) beats.push(beat);
+    events.push(e);a.cues.push([n,text,kind]);
+  }
+  a.shots.forEach((s,i)=>{
+    if (!Array.isArray(s)) return;
+    const n=i+1;
+    if (s.slice(1,3).some(c=>!a.views.has(n+'|'+c))) a.errors.push(`镜${n} 缺视点`);
+    if (!motion.has(n)||!content.has(n)) a.errors.push(`镜${n} 声画轴缺运镜或表演信息`);
+    const mid=routes[n]??[],start=a.map?.机位[s[1]],end=a.map?.机位[s[2]];
+    if (!start||!end||!Array.isArray(mid)||!mid.every(point)) {a.errors.push(`镜${n} 机路无效`);return;}
+    if (s[4]==='固定'&&(mid.length||!equal(start,end))) a.errors.push(`镜${n} 固定机位不可改变朝向、机高或路径`);
+    const path=[start,...mid,end];
+    a.routes.push(path);
+    path.slice(1).forEach((q,j)=>{a.travel+=Math.hypot(q[0]-path[j][0],q[1]-path[j][1]);});
+    const [origin,target]=a.map.轴线;
+    const sides=path.map(r=>Math.sign((target[0]-origin[0])*(r[1]-origin[1])-(target[1]-origin[1])*(r[0]-origin[0]))).filter(Boolean);
+    if (new Set(sides).size>1&&!reviewed(f.过轴依据)) a.errors.push(`镜${n} 机路中途越轴，缺过渡依据`);
+    if (boxOK) for (const b of boxes) if (path.slice(1).some((q,j)=>crosses(path[j],q,b))) a.errors.push(`镜${n} 机路穿过禁行区 ${b[4]}`);
+  });
+}
+const reviewed=text=>concrete(text)&&!/(待核|未核验|待复评|待确认|须返修|尚未检查|没有检查|不通过|^(冲突|必改|必须修改)[：:])/.test(text);
+function checkSource(project,script,expected,errors) {
+  const source=data(project.fields,'原剧锁',errors);
+  if (!source.length||!source.every(s=>typeof s==='string')||!source.some(concrete)) errors.push('原剧锁须逐行保留原文');
+  project.original=source.join('\n');
+  for (const beat of expected) if (Array.isArray(beat)&&!project.original.includes(beat[1])) errors.push(beat[0]+' 短引不在原剧锁内');
+  let cursor=0;
+  for (const line of script) {
+    if (!Array.isArray(line)||!clean(line[1])) {errors.push('本集原话格式错误');continue;}
+    const offset=project.original.indexOf(line[1],cursor);
+    if (offset<0) errors.push('原剧缺少该句、顺序有误或有改写：'+line[1]);
+    else cursor=offset+line[1].length;
+  }
+}
+function checkLocks(item,assets,onlyBoard) {
+  const {fields:f,audit:a}=item,issues=a.delivery;
+  if (!reviewed(f.镜头意图)) a.errors.push('缺镜头意图或风险依据');
+  a.locks=data(f,'动作锁',a.errors);
+  const moves=a.events.filter(e=>e[3]==='动作'),busy=[];
+  if (moves.length!==a.locks.length) a.errors.push('动作锁与声画轴的动作数不一致');
+  const shot=n=>(a.shotText?.[n-1]||'').replace(/<d>.*?<\/d>/gs,'');
+  for (const [i,row] of a.locks.entries()) {
+    const move=moves[i];
+    if (!Array.isArray(row)||row.length!==6||!move) {a.errors.push('动作锁缺项或多余');continue;}
+    const [n,id,hand,object,action,result]=row;
+    if (move[0]!==n||move[4]!==id||move[5]!==action||!concrete(result)||!['无','左手','右手','双手'].includes(hand)||
+        (object!==''&&(!assets.has(object)||!f.资产?.includes(object)))) {a.errors.push('动作锁与声画轴或目标不符：第'+(i+1)+'条');continue;}
+    if (hand!=='无') {
+      if (!action.includes(hand)&&!action.includes(hand[0]+'指')&&!action.includes(hand[0]+'掌')) a.errors.push('动作缺明确手别：'+action);
+      for (const h of hand==='双手'?['右手','左手']:[hand]) {
+        if (busy.some(e=>e.id===id&&e.h===h&&e.end>move[1]&&e.object!==object)&&!reviewed(f.共持依据))
+          a.errors.push(`镜${n} ${id} ${h} 同窗占用多个目标`);
+        busy.push({id,h,object,end:move[2]});
+      }
+    }
+    if (onlyBoard||!a.shotText) continue;
+    const text=shot(n),pos=text.indexOf(action);
+    if (pos<0) continue;
+    const lead=text.slice(0,pos).split(/[。！？；\n]/).at(-1);
+    const actor=[...lead.matchAll(/<(Subject \d+)>/g)].at(-1)?.[1];
+    const hasSubject=Object.keys(a.mapping).some(k=>k.startsWith('Subject ')&&a.mapping[k]===id);
+    if (hasSubject?a.mapping[actor]!==id:!lead.includes(assets.get(id)?.title.split('·').at(-1).trim()))
+      issues.push(`镜${n} 动作执行者不是 ${id} 或未就近标明：${action}`);
+    if (/(没有|并未|未曾|并不|未能|没能|差点|打算|试图|准备|放弃|不再|拒绝|并非|尚未|不肯|未|没|不)(?:真的|立即|直接|再次)?\s*$/.test(lead))
+      issues.push(`镜${n} 动作被否定或尚未完成：${action}`);
+    const at=text.indexOf(result,pos);
+    if (at<0||/(没有|未能|并未|不再|并不)\s*$/.test(text.slice(0,at))) issues.push(`镜${n} 缺有效动作结果：${result}`);
+    if (object&&Object.keys(a.mapping).some(k=>k.startsWith('Subject ')&&a.mapping[k]===object&&!text.includes('<'+k+'>')))
+      issues.push(`镜${n} 缺动作目标 ${object}`);
+  }
+  const composition=f.构图锁?data(f,'构图锁',a.errors):[];
+  for (const [key,order] of a.screen) if (order.length>1) {
+    for (const id of order) if (!composition.some(r=>Array.isArray(r)&&r[0]+'|'+r[1]===key&&r[2]===id))
+      a.errors.push(`多人视点 ${key} 缺 ${id} 构图锁`);
+  }
+  for (const row of composition) {
+    if (!Array.isArray(row)||row.length!==5) {a.errors.push('构图锁格式错误');continue;}
+    const [n,c,id,side,cue]=row,order=a.screen.get(n+'|'+c)||[],i=order.indexOf(id);
+    if (i<0||!['左','右','中'].includes(side)||!concrete(cue)||!cue.includes(side)||
+        (order.length>1&&side!==(i===0?'左':i===order.length-1?'右':'中'))) a.errors.push(`镜${n} ${id} 构图与投影次序不符`);
+    if (!onlyBoard&&!shot(n).includes(cue)) issues.push(`镜${n} 构图证据缺失或左右变化：${cue}`);
+    if (!onlyBoard) for (const match of String(cue).matchAll(/<(Subject \d+)>/g))
+      if (a.mapping[match[1]]!==id) issues.push(`镜${n} 构图证据与 ${id} 绑定不符`);
+  }
+  const peak=Math.max(0,...[...a.views.values()].map(v=>Object.keys(v).length));
+  const windows=a.lines.filter(r=>Array.isArray(r)&&Number.isFinite(r[2])&&Number.isFinite(r[3])).sort((p,q)=>p[2]-q[2]);
+  let speech=0,last=0;
+  for (const r of windows) {speech+=Math.max(0,r[3]-Math.max(last,r[2]));last=Math.max(last,r[3]);}
+  const count=new Set(a.tracks.map(t=>t.m.文件)).size+a.slots.length;
+  const moving=a.shots.filter(s=>s?.[4]!=='固定').length;
+  a.load=`同屏峰值 ${peak} 人 · 动作 ${moves.length} · 切镜 ${Math.max(0,a.shots.length-1)} · 非固定 ${moving} · 镜内机路 ${a.travel.toFixed(1)} 格 · 对白 ${speech.toFixed(1)} 秒 · 参考 ${count} · 遮挡${a.flags.has('遮挡')?'有':'未标'} · 手部接触 ${busy.filter(b=>b.object).length} 项`;
+  if (peak>=3) a.flags.add('多人同屏');
+  if (moves.length>a.seconds||a.shots.length>a.seconds/1.5||speech>a.seconds*.9) {
+    a.warnings.add('生成负荷较高，保留主动作、先拆次要反应，核对对白气口');
+    if (!reviewed(f.降险方案)) a.errors.push('高负荷段缺降险方案');
+  }
+}
+function checkMeaning(item,project) {
+  const {fields:f,audit:a,prompt=''}=item,errors=a.delivery;
+  const locks=data(f,'主体锁',errors,true);
+  const [,definitions='',summary='',retention='',body='',sound='',music='']=prompt.split(/^[a-z_]+:$/m);
+  const subjects=Object.entries(a.mapping).filter(([k])=>k.startsWith('Subject '));
+  for (const [key,id] of subjects) {
+    const line=definitions.split('\n').find(s=>s.startsWith('<'+key+'>'))||'';
+    const words=locks[id];
+    if (!Array.isArray(words)||!words.length||!words.every(w=>concrete(w)&&line.includes(w))) {
+      errors.push(key+' 定义与主体锁不符：'+id);continue;
+    }
+    if (!String(id).startsWith('C')) continue;
+    const garment=words.join(' ').match(/(灰蓝|深蓝|浅黄|米白|墨绿|棕色|橙色|姜黄|黑色|白色|红色|蓝色|绿色|紫色)(?:的)?(?:长袖|短袖|圆领|立领)?(?:衬衫|外套|针织衫|卫衣|夹克|开衫|雨衣|西装|上衣|裙子)/);
+    if (garment) for (const chunk of (summary+retention+body).replace(/<d>.*?<\/d>/gs,'').split(/[。！？；\n]/)) {
+      const markers=chunk.split(/(?=<Subject \d+>)/);
+      for (const part of markers.filter(t=>t.startsWith('<'+key+'>'))) {
+        const worn=part.match(/^<Subject \d+>[^，、]{0,10}?(?:身穿|穿着|穿|换上|身着)(灰蓝|深蓝|浅黄|米白|墨绿|棕色|橙色|姜黄|黑色|白色|红色|蓝色|绿色|紫色)/);
+        if (worn&&worn[1]!==garment[1]&&!reviewed(f.换装依据)) errors.push(key+' 衣色与定义冲突，核对版本');
+      }
+    }
+  }
+  for (const id of Object.keys(locks)) if (!subjects.some(([,root])=>root===id)) errors.push('主体锁无对应定义 '+id);
+  const visual=body.replace(/<d>.*?<\/d>/gs,'');
+  if (/(?:说|喊|问|答|低语|叫道|对白|台词)[：:，]?\s*[“「『"]/u.test(visual)) errors.push('疑似未标记的额外台词，核对原剧和对白块');
+  if (/(?:出现|显示|配上|添加|加上|浮现|打出)(?:一行)?字幕|字幕(?:显示|写着|浮现|出现)/.test(visual)&&!project.original.includes('字幕')) errors.push('原剧未授权字幕');
+  for (const line of a.lines) if (clean(line?.[7])&&line[7].length>=2&&(sound+music).includes(line[7])) errors.push('声音字段重复对白：'+line[7]);
+  for (const [i,raw] of a.shotText.entries()) {
+    const text=raw.replace(/<d>.*?<\/d>/gs,'');
+    if (a.shots[i]?.[4]==='固定'&&/(?:摄影机|镜头|相机)(?:全程|缓慢|快速|向前|向后|向左|向右|平稳|持续|轻轻|慢慢|匀速)*(?:推进|推近|拉远|摇摄|环绕|平移|跟拍|移动|升高|下降)/.test(text)) errors.push(`镜${i+1} 固定与移动描述冲突`);
+    const camera=a.map?.机位[a.shots[i]?.[1]];
+    const direction=text.match(/(?:朝|向)(东北|西北|东南|西南|东|西|南|北)(?:方向)?(?:拍|平拍|仰拍|俯拍|略俯|略仰|平视)/)?.[1];
+    if (camera&&direction) {
+      const dx=camera[2]-camera[0],dy=camera[3]-camera[1];
+      if ((direction.includes('东')&&dx<=0)||(direction.includes('西')&&dx>=0)||(direction.includes('南')&&dy<=0)||(direction.includes('北')&&dy>=0))
+        errors.push(`镜${i+1} 拍摄朝向与机位目标相反`);
+    }
+    for (const verb of ['撕碎','撕开','撕成','拆开','砸碎','打碎','点燃','摔碎']) {
+      if (text.includes(verb)&&!project.original.includes(verb)&&!a.events.some(e=>e[0]===i+1&&e[5].includes(verb))&&!reviewed(f.变化依据))
+        errors.push(`镜${i+1} 疑似擅改物件状态：${verb}`);
+    }
+  }
+}
+// 仅检测内容变更；不作身份或真实性认证。
+function reviewId(values) {
+  const s=JSON.stringify(values);
+  let value=2166136261;
+  for (let i=0;i<s.length;i++) value=Math.imul(value^s.charCodeAt(i),16777619);
+  return (value>>>0).toString(16).padStart(8,'0');
+}
+function verifyReview(item,project,assets,prev,next,onlyBoard) {
+  const {audit:a,fields:f}=item,p=project.fields;
+  const design={},delivery={};
+  for (const [k,v] of Object.entries(f)) {
+    if (k==='复审码') continue;
+    (/^(提示词|独立复审|实传|参考复核|状态)/.test(k)?delivery:design)[k]=v;
+  }
+  const used=[...new Set(f.资产?.match(/[CSP]\d{3,}/g)||[])].map(id=>assets.get(id));
+  const roots=used.map(entry=>entry&&[entry.title,Object.entries(entry.fields).filter(([k])=>!k.startsWith('图片 '))]);
+  const inputs=a.slots.map(s=>[s.entry?.p,project.pictures.get(s.entry?.p.基准)?.p]);
+  const media=a.tracks.map(t=>[t.m,project.media.get(t.m.源视频)]);
+  const edge=(neighbor,opening)=>neighbor&&[neighbor.fields[opening?'入场状态':'出场状态'],neighbor.fields[opening?'本段起态':'本段末态'],neighbor.fields.机位快照,neighbor.fields.镜表,neighbor.fields.构图锁,neighbor.fields.机路,neighbor.fields.动作锁];
+  const board=reviewId(['v4',p.模式,p.原剧锁,p.原剧节拍,p.本集原话,p.画幅,p.平台限制,a.sceneFields,item.title,design,roots,inputs,media,edge(prev,false),edge(next,true)]);
+  const code=reviewId([board,delivery,onlyBoard?'仅分镜':item.prompt,prev?.prompt,next?.prompt]);
+  a.reviewCode=board+'.'+code;
+  a.boardStale=f.复审码?.split('.')[0]!==board;
+  a.stale=f.复审码!==a.reviewCode;
+  if (!/^通过：\S/.test(f.独立复审||'')||!reviewed(f.独立复审)) a.delivery.push('独立复审未通过或缺证据');
+  if (a.boardStale) a.errors.push('设计或依赖已变更，分镜需复评');
+  if (a.stale) {
+    a.delivery.push('复审码缺失或内容已变更，完成复审后再登记');
+    a.parts=null;a.promptScore=null;
+  }
+}
+function checkFinal(item,project) {
+  const {audit:a,fields:f,prompt=''}=item,errors=a.delivery;
+  const parts=data(f,'提示词分项',errors),max=Object.values(promptWeights);
+  if (parts.length!==max.length||parts.some((v,i)=>!Number.isInteger(v)||v<0||v>max[i])) errors.push('提示词九项分数缺失或越界');
+  else {
+    a.parts=parts;a.promptScore=parts.reduce((v,w)=>v+w,0);
+    if (a.promptScore<90||parts.includes(0)) errors.push('提示词不足90分或存在零分项');
+  }
+  if (!reviewed(f.提示词评语)||f.提示词必改!=='无') errors.push('提示词复评未通过：'+(f.提示词必改||'缺评审信息'));
+  if (Array.from(prompt).length>project.limits.提示字数) errors.push('提示词长度超出平台限制');
+  errors.push(...promptErrors(prompt,a));
+  if (!a.shotText) return;
+  checkMeaning(item,project);
+  for (const [n,cue,type] of a.cues) {
+    const text=(a.shotText[n-1]||'').replace(/<d>.*?<\/d>/gs,'');
+    if (!text.includes(cue)) errors.push(`镜${n} 正文缺${type}证据：${cue}`);
+  }
+  a.shotText.forEach((text,i)=>{
+    const visual=text.replace(/<d>.*?<\/d>/gs,'');
+    const actions=a.events.filter(e=>e[0]===i+1&&e[3]==='动作');
+    let prior=-1;
+    for (const e of actions) {
+      const pos=visual.indexOf(e[5]);
+      if (pos>=0&&pos<prior) {errors.push(`镜${i+1} 动作叙述与声画轴先后顺序不符`);break;}
+      if (pos>=0) prior=pos;
+    }
+    if (a.shots[i]?.[4]==='固定'&&/(?:摄影机|镜头|相机)(?:缓慢|快速|向前|向后|平稳|持续|轻轻)*(?:推近|拉远|摇摄|环绕|平移|跟拍)/.test(visual)) errors.push(`镜${i+1} 固定镜头与正文移动冲突`);
+    if (/同时[^。]{0,10}双手抱胸[^。]{0,12}[左右]手(?:拿|握)|双手抱胸[，、]同时[左右]手(?:拿|握)/.test(visual)) errors.push(`镜${i+1} 手部动作互斥`);
+  });
+}
+function auditProduction(project,groups,onlyBoard) {
+  const assets=new Map(),global=[],history=[],all=[];
+  const scenes=groups.filter(g=>!categories.includes(g.title));
+  for (const group of groups.filter(g=>categories.includes(g.title))) {
+    for (const item of group.items) {
+      const id=item.title.match(/^[CSP]\d{3,}\b/)?.[0];
+      if (!id||assets.has(id)||id[0]!=='CSP'[categories.indexOf(group.title)]) global.push('资产编号缺失、错类或重复：'+item.title);
+      else assets.set(id,item);
+    }
+  }
+  const views=registerPictures(project,assets,global);
+  registerMedia(project,global);
+  project.trials=project.fields.试片经验?data(project.fields,'试片经验',global):[];
+  if (project.trials.some(r=>!Array.isArray(r)||r.length!==6||!r.every(concrete))) global.push('试片经验需列版本、条件、故障、改动、结果与边界');
+  if (scenes.length&&!['仅分镜','完整制作'].includes(project.fields.模式)) global.push('请核对有镜头的制作模式');
+  if (onlyBoard&&scenes.some(g=>g.items.some(i=>i.prompt!==undefined))) global.push('仅分镜模式不能夹带未检查的视频提示词');
+  for (const entry of project.pictures.values()) if (entry.stale&&!scenes.length) global.push(entry.id+' 基准换版，须重验');
+  if (!scenes.length) {
+    if (project.fields.模式!=='仅资产') global.push('无分镜只能按仅资产模式交付');
+    return global;
+  }
+  const voices=new Map(),beats=[],design=[];
+  const expected=project.beats=data(project.fields,'原剧节拍',design);
+  if (!expected.length||expected.some(b=>!Array.isArray(b)||b.length!==2||!/^B\d+$/.test(b[0])||!concrete(b[1]))||
+      new Set(expected.map(b=>b[0])).size!==expected.length) design.push('原剧节拍缺失、重复或无原文依据');
+  const script=data(project.fields,'本集原话',global);
+  checkSource(project,script,expected,design);
+  if (!/^[1-9]\d*:[1-9]\d*$/.test(project.fields.画幅||'')) global.push('未设置有效画幅');
+  if (!clean(project.fields.审查方式)) global.push('缺少审查方式');
+  let prev=null;
+  for (const group of scenes) {
+    const problems=checkLayout(group);
+    if (!concrete(group.fields.导演方案)) problems.push('缺场景导演方案');
+    if (!group.items.length) global.push(group.title+' 没有分段');
+    for (const item of group.items) {
+      const f=item.fields, errors=[...problems];
+      const delivery=[];
+      const a=item.audit={errors,delivery,sceneFields:group.fields,warnings:new Set(),seconds:duration(f),map:group.layout,timing:[],
+        shots:data(f,'镜表',errors),lines:data(f,'台词表',errors),mapping:onlyBoard?{}:data(f,'映射',delivery,true),
+        from:data(f,'入场状态',errors,true),to:data(f,'出场状态',errors,true),flags:new Set(data(f,'风险项',errors))};
+      all.push(item);
+      const required='机位 运镜 切换 本段起态 本段末态 上段末态 资产 声音 物理核查 构图核查 节奏复核 情绪节拍 口型核查 导演审 摄影审 场记审 生成审 检查'.split(' ');
+      for (const k of required) {
+        if (!clean(f[k])) errors.push('缺少 '+k);
+        else if (/^(冲突|待核|必改|必须修改|不通过)[：:]/.test(f[k])) errors.push(k+'：'+f[k]);
+      }
+      if (!['定稿','草稿','示例'].includes(f.状态)) errors.push('缺少有效出稿状态');
+      if ((f.状态==='示例')!==(project.fields.状态==='示例')) delivery.push('示例不可当作生产素材');
+      if (/(须返修|待核)/.test(f.成片复检||'')) errors.push('成片仍待验收或返修');
+      if (!(a.seconds>=4 && a.seconds<=15)) errors.push('时长须在 4–15 秒');
+      const fromOK=checkState(a.from,a,f,assets),toOK=checkState(a.to,a,f,assets);
+      a.stateOK=fromOK&&toOK;
+      if (a.stateOK) {
+        const cast=new Set([...Object.keys(a.from.人物),...Object.keys(a.to.人物)]);
+        if (!cast.size && actingStatus(f)!=='不适用' && !a.lines.length) errors.push('有人物表演但台账无人');
+        if (cast.size>=3) a.warnings.add('在场至少三人，核对是否同屏并计入风险');
+        for (const state of [a.from,a.to]) {
+          for (const id of [...Object.keys(state.人物),...Object.keys(state.物件)])
+            if (!f.资产?.includes(id)) errors.push('段内资产漏列 '+id);
+        }
+        const owner=(state,id)=>Object.keys(state.人物).find(k=>state.人物[k].slice(4,6).includes(id));
+        for (const id of Object.keys(a.from.物件)) {
+          const before=owner(a.from,id),after=owner(a.to,id);
+          if (before&&after&&before!==after) a.flags.add('交接');
+        }
+      }
+      if (!prev && f.衔接类型!=='开场') errors.push('首段必须标开场');
+      if (prev) {
+        if (f.衔接类型==='连续') {
+          if (!equal(prev.to,a.from)) errors.push('上下段结构化状态不一致，核对人物、道具、环境和未完动作');
+          if (prev.tail!==f.上段末态) errors.push('上段末态与前段记录不一致');
+        } else if (!['转场','跳时'].includes(f.衔接类型)||!clean(f.转场依据)) errors.push('缺转场或跳时依据');
+      }
+      a.tail=f.本段末态;
+      checkShots(a,f,history,prev);
+      checkDirecting(a,f,assets,beats);
+      checkPictures(item,project,views,prev,onlyBoard);
+      checkMedia(a,f,project,voices,onlyBoard);
+      checkSpeech(a,f,assets);
+      if (!onlyBoard) checkFinal(item,project);
+      checkLocks(item,assets,onlyBoard);
+      const checks=data(f,'连续检查',errors);
+      a.cont=checks.length===10 && checks.every(x=>[0,5,10].includes(x))?checks.reduce((x,y)=>x+y,0):null;
+      if (a.cont===null || a.cont<85 || checks.includes(0)) errors.push('连续性未通过或待评');
+      if (f.参考复核?.startsWith('冲突')) a.flags.add('参考冲突');
+      if ([...a.flags].some(k=>!Object.hasOwn(riskCost,k))) errors.push('风险项名称错误');
+      a.ease=Math.max(0,100-[...a.flags].reduce((n,k)=>n+(Object.hasOwn(riskCost,k)?riskCost[k]:0),0));
+      if (a.ease<65 || a.flags.has('参考冲突')) errors.push('高风险或参考冲突，先降险复审');
+      if (a.ease<80&&!clean(f.降险方案)) errors.push('缺降险方案');
+      for (const id of (f.资产||'').match(/[CSP]\d{3,}/g)||[]) if (!assets.has(id)) errors.push('资产不存在 '+id);
+      if (!onlyBoard) {
+        if (!Object.keys(a.mapping).length) delivery.push('缺上传资料或映射');
+        for (const id of Object.values(a.mapping).flatMap(x=>String(x).match(/[CSP]\d{3,}/g)||[])) {
+          if (!assets.has(id)||!f.资产?.includes(id)) delivery.push('上传未对应本段资产 '+id);
+          else if (f.状态!=='示例'&&(!/^已核：\S/.test(assets.get(id).fields.参考质检||'')||!reviewed(assets.get(id).fields.参考质检))) delivery.push(id+' 参考未核');
+        }
+        if (f.状态!=='示例'&&(!/^已核：\S/.test(f.参考复核||'')||!reviewed(f.参考复核))) delivery.push('本段参考待核');
+        if (item.prompt && !item.prompt.includes(project.fields.画幅)) delivery.push('提示词未对应项目画幅');
+      }
+      const g=grade(item);
+      if (g.score===null || !g.complete || !clean(f.分镜评分)||Number(f.分镜评分)!==g.score) errors.push('分镜资料、计分档位、表情或分项总分待核');
+      else if (g.score<85) errors.push('分镜不足 85 分');
+      if (actingStatus(f)==='必须修改'||(f.必改 && f.必改!=='无')) errors.push(f.必改 && f.必改!=='无'?f.必改:f.表情复核);
+      prev=a;
+    }
+  }
+  if (!equal(script,all.flatMap(i=>i.audit.spoken))) design.push('台词表与本集原话的角色、字句或顺序不符');
+  if (!equal(expected.map(b=>b?.[0]),beats)) design.push('原剧节拍漏拍、重复或顺序不符；实际：'+beats.join(' → '));
+  for (const {title,fields,items} of [...scenes,{...project,items:all}]) {
+    const values=items.map(i=>grade(i).score);
+    if (values.length && !values.includes(null) && (!clean(fields.分镜评分)||Number(fields.分镜评分)!==Math.round(values.reduce((x,y)=>x+y,0)*10/values.length)/10))
+      global.push(title+' 汇总分不一致');
+  }
+  global.push(...design);
+  for (const [i,item] of all.entries()) {
+    const a=item.audit;
+    verifyReview(item,project,assets,all[i-1],all[i+1],onlyBoard);
+    a.boardErrors=[...a.errors,...design];
+    a.errors.push(...a.delivery);
+    if (global.length) a.errors.push('全稿有未解决问题');
+  }
+  return global;
+}
+function showReview(parent,fields,items,scope) {
+  if (!items.length) return;
+  const rows = items.map(grade);
+  const single = scope==='本段';
+  const missing = rows.some(r=>r.score===null);
+  const mean = missing ? null : Math.round(rows.reduce((n,r)=>n+r.score,0)*10/rows.length)/10;
+  const lowest = missing ? null : Math.min(...rows.map(r=>r.score));
+  const must = rows.filter(r=>r.must).length;
+  const mismatch = !missing && (!fields['分镜评分'] || Number(fields['分镜评分'])!==mean ||
+    items.some((item,i)=>!item.fields['分镜评分'] || Number(item.fields['分镜评分'])!==rows[i].score));
+  const incomplete = rows.some(r=>!r.complete);
+  const result = items.some(i=>i.audit.boardStale)?'待复评':must ? '必须修改' : missing ? '待评' : mismatch || incomplete ? '待核对' :
+    lowest>=90 ? '优秀' : lowest>=85 ? '通过' : lowest>=70 ? '建议修改' : '重新设计';
+  const box = add(parent,'div',undefined,lowest>=85 && !must && !mismatch && !incomplete?'review':'review warn');
+  const row = add(box,'div',undefined,'row');
+  add(row,'strong',scope+'分镜评分 · '+(missing?'待评':mean+' / 100'));
+  add(row,'b',result);
+  if (mismatch) add(box,'p','原稿总分与分项不一致，显示复算值，请核对。');
+  if (incomplete) add(box,'p','评审记录不完整，请补充必改项、依据及建议。');
+  if (single) {
+    if (!missing) {
+      const list = add(box,'div',undefined,'scores');
+      Object.entries(weights).forEach(([key,max],i)=>add(list,'span',`${key} ${rows[0].values[i]}/${max}`));
+    }
+    if (must && !items[0].audit?.errors.length) add(box,'p','必改 · '+fields['必改']);
+    facts(box,fields,['评分依据','修改建议']);
+  } else {
+    const weak = missing ? '部分片段待评' : '最低段 '+lowest+' 分';
+    add(box,'p',`按段等权平均 · ${weak} · ${must} 段必须修改`);
+    if (must) add(box,'p','必改段：'+items.filter((_,i)=>rows[i].must).map(item=>item.title).join('、'));
+    if (fields['评审结论'] && !mismatch && !incomplete && !missing && !must) add(box,'p',fields['评审结论']);
+  }
+  const metrics=add(box,'div',undefined,'metric');
+  for (const [key,label] of [['cont','连续性'],['ease','生成可执行性']]) {
+    const values=items.map(i=>i.audit.boardStale?null:i.audit[key]);
+    const value=values.includes(null)?'待评':Math.round(values.reduce((x,y)=>x+y,0)*10/items.length)/10+' / 100';
+    add(metrics,'span',label+' · '+value);
+  }
+  if (!single&&items.some(i=>i.prompt)) {
+    const values=items.map(i=>i.audit.promptScore);
+    const mean=values.every(Number.isFinite)?Math.round(values.reduce((x,y)=>x+y,0)*10/items.length)/10:'待评';
+    add(metrics,'span',`提示词评审 · ${mean} / 100`);
+    add(box,'p',`定稿 ${items.filter(i=>!i.audit.errors.length&&i.fields.状态==='定稿').length} / ${items.length} 段 · 分镜得分不代表提示词可提交`);
+  }
+}
+function svg(parent,tag,attrs,text) {
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+  if (text!==undefined) node.textContent=text;
+  parent.appendChild(node);
+  return node;
+}
+function floorPlan(parent,a) {
+  if (!a.map || !a.stateOK) return;
+  const canvas=svg(parent,'svg',{viewBox:'0 0 580 362',class:'plot',role:'img','aria-label':'俯视站位图：上北下南'});
+  const xy=([x,y])=>[46+x*4.88,32+y*2.96];
+  const label=(p,s,color='#264943',dy=-10)=>{
+    const [x,y]=xy(p);
+    svg(canvas,'text',{x,y:y+dy,fill:color,'text-anchor':'middle'},s);
+  };
+  function line(p,q,color,dash='',arrow=false) {
+    const [x1,y1]=xy(p),[x2,y2]=xy(q);
+    svg(canvas,'line',{x1,y1,x2,y2,stroke:color,'stroke-width':2,'stroke-dasharray':dash});
+    if (arrow) svg(canvas,'path',{d:'M-10 -5 L0 0 L-10 5Z',fill:color,transform:`translate(${x2} ${y2}) rotate(${Math.atan2(y2-y1,x2-x1)*180/Math.PI})`});
+  }
+  svg(canvas,'rect',{x:46,y:32,width:488,height:296,fill:'#edf2ec',stroke:'#9eaea5'});
+  label([50,0],'北','#61746d',-12);
+  for (const b of a.barriers) {
+    const [x,y]=xy(b),[x2,y2]=xy(b.slice(2));
+    svg(canvas,'rect',{x,y,width:x2-x,height:y2-y,fill:'#f3c6b7',stroke:'#ab4226'});
+    if (!Object.hasOwn(a.map.地标,b[4])) label(b,b[4],'#ab4226');
+  }
+  for (const path of a.routes) path.slice(1).forEach((q,j)=>{
+    if (!samePlace(path[j],q)) line(path[j],q,'#2858af','4 3',true);
+  });
+  line(...a.map.轴线,'#b14f2b','7 5');
+  line(...a.map.光线,'#c5942d','3 4',true);
+  for (const [key,p] of Object.entries(a.map.地标)) label(p,key,'#65756e',5);
+  for (const [id,p] of Object.entries(a.map.机位)) {
+    const active=a.shots.some(s=>Array.isArray(s)&&s.slice(1,3).includes(id));
+    const color=active?'#096b64':'#9aaba9';
+    const [x,y]=xy(p);
+    if (active) line(p,p.slice(2),color,'',true);
+    svg(canvas,'rect',{x:x-6,y:y-6,width:12,height:12,fill:color});
+    label(p,id,color,21);
+  }
+  for (const id of new Set([...Object.keys(a.from.人物),...Object.keys(a.to.人物)])) {
+    const start=a.from.人物[id],end=a.to.人物[id],p=start||end;
+    const [cx,cy]=xy(p);
+    if (start&&end&&!samePlace(start,end)) line(start,end,'#74428b','5 3',true);
+    svg(canvas,'circle',{cx,cy,r:7,fill:'#74428b'});
+    label(p,id+(!start?' 入':!end?' 出':''),'#653277',-13);
+  }
+  add(parent,'p','方块：机位，绿色箭头：取景方向；蓝虚线：镜内机路，淡红区：禁行区；紫点：人物，紫箭头：位移；橙虚线：主轴；金色：主光。相对坐标示意，不代表实测距离。','legend');
+}
+function emotionTracks(parent,clips,assets) {
+  const ids=new Set();
+  for (const {audit:a} of clips) if (a.stateOK)
+    for (const state of [a.from,a.to]) Object.keys(state.人物).forEach(id=>ids.add(id));
+  if (!ids.size) return;
+  const details=add(parent,'details');
+  add(details,'summary','人物情绪曲线 · 0 平稳至 5 峰值');
+  const track=add(details,'div',undefined,'track');
+  const width=Math.max(480,clips.length*100+42);
+  for (const id of ids) {
+    add(track,'p',assets.get(id)||id);
+    const graph=svg(track,'svg',{class:'plot',viewBox:`0 0 ${width} 145`,role:'img','aria-label':id+' 情绪强度'});
+    graph.style.minWidth=width+'px';
+    for (const n of [0,3,5]) {
+      const y=111-n*18;
+      svg(graph,'line',{x1:28,x2:width-12,y1:y,y2:y,stroke:'#d6dfd9'});
+      svg(graph,'text',{x:8,y:y+4},n);
+    }
+    let last=null;
+    clips.forEach(({audit:a,fields},i)=>{
+      if (fields.衔接类型!=='连续') last=null;
+      const x=36+i*(width-42)/clips.length;
+      svg(graph,'text',{x,y:134},'段 '+(i+1));
+      for (const [j,state] of [a.from,a.to].entries()) {
+        const p=a.stateOK?state.人物[id]:null;
+        if (!p) {last=null;continue;}
+        const cx=x+j*52,cy=111-p[7]*18;
+        if (last) svg(graph,'line',{...last,x2:cx,y2:cy,stroke:'#136858','stroke-width':2});
+        const dot=svg(graph,'circle',{cx,cy,r:4,fill:j?'#aa492b':'#136858'});
+        svg(dot,'title',{},(j?'出':'入')+' · '+p[6]+' '+p[7]);
+        last={x1:cx,y1:cy};
+      }
+    });
+  }
+  add(details,'p','每段绿点为入态、橙点为出态。悬停看情绪；缺席和转场断开。段内峰值见情绪节拍。','legend');
+}
+function proReview(card,item,onlyBoard) {
+  const {audit:a,fields:f}=item;
+  if (a.errors.length) {
+    const box=add(card,'div',undefined,'issues');
+    add(box,'strong','阻断定稿 · 先修下列问题');
+    for (const e of new Set(a.errors)) add(box,'p',e);
+  }
+  for (const w of a.warnings) add(card,'p',w,'check');
+  add(card,'p',a.load,'legend');
+  if (a.cameraChange) add(card,'p',a.cameraChange,'legend');
+  const version=add(card,'details');
+  version.open=a.stale;
+  add(version,'summary','版本复核 · '+(a.boardStale?'设计与交付待复评':a.stale?'提示词或相邻接口待复评':'内容与复审码一致'));
+  add(version,'p',f.独立复审||'缺独立复审记录');
+  add(version,'p','新码仅用于复审后回填，不是质量证明。修改制作单后须重新生成 HTML。','legend');
+  const stamp=add(version,'code',a.reviewCode,'copytext');
+  bindCopy(add(version,'button','复制当前内容码'),stamp,add(version,'span','','message'),'已复制，复审后回填');
+  const risk=a.ease>=80?'低':a.ease>=65?'中':'高';
+  add(card,'p',`生成风险：${risk} · ${[...a.flags].join('、')||'未标出风险'} · ${f.降险方案||'未填方案'}`,'check');
+  const layout=add(card,'details');
+  add(layout,'summary','俯视图 · 镜表 · 动作与状态台账');
+  floorPlan(layout,a);
+  for (const text of a.projections) add(layout,'p',text,'legend');
+  for (const s of a.shots) if (Array.isArray(s)) add(layout,'p',s[0]+' 秒 · '+s.slice(1).join(' / '));
+  facts(layout,f,['物理核查','构图核查','节奏复核','情绪节拍','衔接类型','共持依据','过轴依据','转场依据'].filter(k=>f[k]));
+  for (const k of ['入场状态','出场状态']) {
+    add(layout,'strong',k);
+    const state=k==='入场状态'?a.from:a.to;
+    if (!a.stateOK) {add(layout,'p',f[k]);continue;}
+    for (const [id,p] of Object.entries(state.人物)) add(layout,'p',`${id} (${p[0]},${p[1]}) ${p[2]}，看向${p[3]}，左手 ${p[4]} / 右手 ${p[5]}，${p[6]} ${p[7]}/5 · ${p[8]}`);
+    for (const [id,v] of Object.entries(state.物件)) add(layout,'p',id+' · '+v);
+    add(layout,'p','环境：'+state.环境+'；未完：'+state.未完+'；动势：'+(state.动势||'待核'));
+  }
+  const axis=add(card,'details');
+  add(axis,'summary','逐镜声画时间轴 · 剧本覆盖');
+  const schedule=a.events.map(([n,t,u,k,id,text,beat])=>[t,u,`镜${n} ${k} · ${id} ${text} ${beat}`]);
+  for (const r of a.lines) if (Array.isArray(r)&&Number.isFinite(r[2])) schedule.push([r[2],r[3],`对白 · ${r[0]} ${r[1]} ${r[7]}`]);
+  for (const [t,u,label] of schedule.sort((r,s)=>r[0]-s[0])) add(axis,'p',`${t}–${u} 秒 · ${label}`);
+  for (const lock of a.locks) if (Array.isArray(lock)) add(axis,'p',`镜${lock[0]} · ${lock[1]} / ${lock[2]} → ${lock[3]||'自身'}：${lock[4]} → ${lock[5]}`,'legend');
+  const reviews=add(card,'details');
+  add(reviews,'summary','四轮复审 · 口型估时 · 参考与成片复检');
+  for (const t of a.timing) add(reviews,'p',t,'check');
+  const keys=['台词表','口型核查','重叠依据','参考复核','映射','主体锁','构图锁','导演审','摄影审','场记审','生成审','连续检查','成片复检','返修记录'];
+  facts(reviews,f,keys.filter(k=>f[k]&&!(onlyBoard&&k==='映射')));
+}
+function thumbnail(box,entry) {
+  const thumb=add(box,'span','无预览','thumb');
+  if (entry) (entry.thumbs??=[]).push(thumb);
+}
+function showPicture(parent,entry) {
+  const {id,p,used}=entry;
+  const row=add(parent,'div',undefined,'picture');
+  row.id='view-'+id;
+  thumbnail(row,entry);
+  const body=add(row,'div');
+  add(body,'strong',`${id} · ${p.视角} / ${p.版本} · ${p.修订||'缺修订'} · ${entry.stale?'基准换版，待重验':p.状态}`);
+  add(body,'p',[p.文件,p.类型,p.机位&&'机位 '+p.机位,p.基准&&'基准 '+p.基准].filter(Boolean).join(' · '));
+  if (p.来源) add(body,'p','来源：'+p.来源+(p.来源段?' · 上段 '+p.来源段:''));
+  if (p.关联) add(body,'p','关联：'+p.关联);
+  if (p.核验) add(body,'p','核验：'+p.核验);
+  const refs=add(body,'p',used.size?'用图段：':'未挂图 · 基础或备用素材');
+  for (const item of used) {
+    const link=add(refs,'a',item.title+'　');
+    (item.backlinks??=[]).push(link);
+  }
+  if (clean(p.提示词)) {
+    const text=add(body,'p',p.提示词,'copytext');
+    const button=add(body,'button','复制图片提示词');
+    bindCopy(button,text,add(body,'span','','message'),'已复制图片提示词');
+  }
+}
+function pictureOverview(header,project) {
+  const all=[...project.pictures.values()];
+  if (!all.length) return;
+  const panel=add(header,'div',undefined,'pictures');
+  add(panel,'strong',`逐图台账 · ${all.length} 张 · 分镜引用 ${all.filter(e=>e.used.size).length} 张`);
+  for (const status of [...pictureStates,'未挂图']) {
+    const list=all.filter(e=>status==='未挂图'?!e.used.size:e.p.状态===status);
+    if (list.length) add(panel,'p',`${status} ${list.length} 张：`+list.map(e=>e.id).join('、'),'legend');
+  }
+  add(panel,'p','选择同名图片，仅本页预览。不会上传、保存或改变核验状态；刷新即清空。','legend');
+  const picker=add(panel,'input');
+  picker.type='file';picker.multiple=true;picker.accept='.png,.jpg,.jpeg,.webp';
+  picker.setAttribute('aria-label','选择本地参考图片');
+  const message=add(panel,'p','','legend');
+  message.setAttribute('role','status');
+  picker.onchange=()=>{
+    const files=new Map();
+    for (const file of picker.files) files.set(file.name,files.has(file.name)?null:file);
+    let count=0;
+    for (const entry of all) {
+      if (entry.url) URL.revokeObjectURL(entry.url);
+      const file=files.get(entry.p.文件);
+      entry.url=null;
+      if (file&&/\.(png|jpe?g|webp)$/i.test(file.name)) {
+        entry.url=URL.createObjectURL(file);
+        count++;
+      }
+      for (const thumb of entry.thumbs||[]) {
+        thumb.textContent=entry.url?'':'无预览';
+        if (!entry.url) continue;
+        const image=add(thumb,'img');
+        image.alt=entry.id;
+        image.onerror=()=>{if (image.isConnected) thumb.textContent='无法读取';};
+        image.src=entry.url;
+      }
+    }
+    message.textContent=`按文件名匹配 ${count} 张，未匹配或重名 ${picker.files.length-count} 张。请人工检查画面。`;
+  };
+  for (const entry of project.views) showPicture(panel,entry);
+}
+function manifest(card,item) {
+  const {slots,confirmed,errors,tracks}=item.audit;
+  const box=add(card,'div',undefined,'pictures');
+  const title=(errors.length?'待核':confirmed?'已登记实传':'计划')+'挂图清单';
+  const tools=add(box,'div',undefined,'row');
+  add(tools,'strong',`${title} · ${slots.length} 张`);
+  const lines=[item.title+' · '+title];
+  for (const {name,id,entry,uses} of slots) {
+    const p=entry?.p;
+    const row=add(box,'div',undefined,'picture');
+    thumbnail(row,entry);
+    const details=add(row,'div');
+    const label=`${name} · ${id}`;
+    if (entry) add(details,'a',label).href='#view-'+id;
+    else add(details,'strong',label+' · 缺图');
+    const usage=uses.map(([n,c,,,,use])=>`镜${n} ${c}机位 ${use}`).join('、')||'未匹配需求';
+    const meta=[p?.文件||'未登记',p?.视角,p?.版本,usage,p?.修订,entry?.stale?'待重验':p?.状态].filter(Boolean).join(' | ');
+    add(details,'p',meta);
+    lines.push(`${name} | ${id} | ${meta}`);
+  }
+  if (slots.length) {
+    const button=add(tools,'button','复制挂图清单');
+    const text=add(box,'div',lines.join('\n'));
+    text.hidden=true;
+    text.className='copytext';
+    bindCopy(button,text,add(tools,'span','','message'),'已复制清单');
+  }
+  if (tracks.length) {
+    add(box,'p','音视频 · 同一槽位仅上传一次，以下逐项列用途。','legend');
+    const list=tracks.map(t=>`${t.name} | ${t.m.编号} | ${revision(t.m)} | ${t.start}–${t.end}秒 | ${t.role} ${t.link} | 镜${t.shots.join('、')} | ${t.scope} | ${t.m.状态}`);
+    const text=add(box,'div',list.join('\n'),'copytext');
+    bindCopy(add(box,'button','复制音视频清单'),text,add(box,'span','','message'),'已复制音视频清单');
+  }
+  const keys=['免挂','免挂镜头','实传文件','实传音视频','参考裁决','换声依据'].filter(k=>item.fields[k]&&item.fields[k]!=='{}');
+  if (keys.length) facts(box,item.fields,keys);
+}
+function renderClip(item,onlyBoard) {
+  const {title,fields,prompt} = item;
+  const card = add(main,'article');
+  const {score,must} = grade(item);
+  const blocked=item.audit.errors.length>0;
+  const statusLabel=blocked?'草稿':fields.状态;
+  anchor(card,title+' · '+(item.audit.stale?'待复评':must?'必改':blocked?'待修':score===null?'待评':score+'分'),'clip');
+  item.card=card;
+  item.navLink=nav.lastElementChild;
+  const row = add(card,'div',undefined,'row');
+  add(row,'h3',title+' · '+(fields['时长']||'待定'));
+  flag(row,statusLabel);
+  proReview(card,item,onlyBoard);
+  facts(card,fields,['资产','镜头意图','机位','运镜','切换']);
+  const join = add(card,'div',undefined,'join');
+  for (const key of ['上段末态','本段起态']) {
+    const box = add(join,'div');
+    add(box,'b',key);
+    add(box,'p',fields[key]||'待补');
+  }
+  facts(card,fields,['本段末态','声音']);
+  const acting = add(card,'div',undefined,'acting');
+  const bar = add(acting,'div',undefined,'row');
+  const status = actingStatus(fields);
+  add(bar,'strong','人物表情与反应');
+  add(bar,'span',status,['通过','不适用'].includes(status)?'flag':'flag warn');
+  const keys = status==='不适用' ? ['表情复核'] : ['表情设计','反应衔接','表情复核'];
+  facts(acting,fields,keys);
+  add(card,'p','连戏检查 · '+(fields['检查']||'待核对'),fields['状态']==='草稿'?'check warn':'check');
+  showReview(card,fields,[item],'本段');
+  manifest(card,item);
+  if (!onlyBoard) {
+    const a=item.audit,box=add(card,'div',undefined,blocked?'review warn':'review');
+    add(box,'strong',`H3 提示词评审 · ${a.stale?'待复评':a.promptScore??'待评'} / 100 · ${blocked?'阻断定稿':fields.状态==='定稿'?'结构通过':'仅'+fields.状态}`);
+    const scores=add(box,'div',undefined,'scores');
+    if (a.parts) Object.entries(promptWeights).forEach(([k,max],i)=>add(scores,'span',`${k} ${a.parts[i]}/${max}`));
+    add(box,'p',a.stale?'原提示词分数与评语已失效。':fields.提示词评语||'缺少逐镜评审证据');
+    add(box,'p',`正文 ${Array.from(prompt||'').length} 字符 · ${blocked?'原评分仅供定位，请修正并复评。':'分数为文本设计评审，非试片结果。'}`);
+    promptBox(card,prompt,statusLabel);
+  }
+}
+function render({project,groups}) {
+  const onlyBoard = project.fields['模式']==='仅分镜';
+  const scenes = groups.filter(g=>!categories.includes(g.title));
+  const clips = scenes.flatMap(g=>g.items);
+  const issues=auditProduction(project,groups,onlyBoard);
+  const blocked=clips.filter(i=>i.audit.errors.length);
+  const assets=new Map(groups.filter(g=>categories.includes(g.title)).flatMap(g=>g.items.map(i=>[i.title.split(' ')[0],i.title])));
+  const durations = clips.map(c=>Number((c.fields['时长']||'').replace(/秒$/,'')));
+  const total = durations.every(n=>n>=4 && n<=15) ?
+    `${Number(durations.reduce((a,b)=>a+b,0).toFixed(3))} 秒` : '时长待核';
+  const stats = groups.filter(g=>categories.includes(g.title)).map(g=>g.title.slice(0,2)+' '+g.items.length);
+  document.getElementById('count').textContent = [stats.join(' · '),clips.length?`${scenes.length} 场 · ${clips.length} 段 · ${total}`:''].filter(Boolean).join('\n');
+  document.title = `${project.title} | H3 连戏制作单`;
+  const header = add(main,'header');
+  const top = add(header,'div',undefined,'row');
+  add(top,'span',clips.length?'Ref2VA  /  离线制作单':'Ref2VA  /  剧本资产清单','eyebrow');
+  const draft=project.fields.状态!=='定稿'||issues.length||blocked.length||clips.some(c=>c.fields.状态!=='定稿');
+  flag(top,draft&&project.fields.状态!=='示例'?'草稿':project.fields.状态);
+  add(header,'h1',project.title);
+  add(header,'p',project.fields['说明']);
+  if (clips.length) add(header,'p',`${project.fields.画幅||'画幅待核'} · ${project.fields.审查方式||'审查方式待核'} · 技术检查${draft?'未定稿':'通过，仍须核片'}`,'legend');
+  for (const e of issues) add(header,'p',e,'issues');
+  const problems=blocked.length?add(header,'div',undefined,'issues'):null;
+  if (problems) add(problems,'strong',`待修清单 · ${blocked.length} 段`);
+  showReview(header,project.fields,clips,'全稿');
+  if (clips.length) {
+    const original=add(header,'details');
+    add(original,'summary','原剧锁 · 本地核对 UTF-8 原稿');
+    add(original,'div',project.original,'copytext');
+    add(original,'p','选择原剧文本逐字比对，只忽略换行编码和 UTF-8 文件头，不上传或写回。','legend');
+    const raw=add(original,'input'),result=add(original,'p','未选择原稿，仅核对内嵌原文。','legend');
+    raw.type='file';raw.accept='.txt,.md';raw.setAttribute('aria-label','选择本地原剧文本');
+    raw.onchange=async()=>{
+      const file=raw.files[0];
+      if (!file) return;
+      try {
+        const text=(await file.text()).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+        if (raw.files[0]!==file) return;
+        if (text===project.original) {
+          result.textContent=header.querySelector('.sourceMismatch')?'本次原稿一致。此前核对不一致，本页仍锁定，请刷新后重新选择正确原稿。':'与内嵌原剧逐字一致。';
+          return;
+        }
+        const lines=project.original.split('\n'),external=text.split('\n');
+        const diff=lines.findIndex((line,i)=>line!==external[i]);
+        result.textContent=`第${diff<0?lines.length+1:diff+1}行起不同，请回制作单核实。`;
+        if (!header.querySelector('.sourceMismatch')) {
+          const notice=add(header,'p','外部原稿与内嵌原剧不一致，本页评分作废。确认选择正确后重新打开报告或重做复审。','issues sourceMismatch');
+          header.prepend(notice);
+          for (const el of main.querySelectorAll('.review, article .flag, header .flag, .tools button, article code.copytext, article code.copytext + button')) el.hidden=true;
+          for (const el of header.querySelectorAll('p.legend')) if (el.textContent.includes('技术检查')) el.hidden=true;
+          for (const item of clips) {
+            item.navLink.textContent=item.title+' · 待复评';
+            item.card.prepend(add(item.card,'p','原剧不一致 · 请勿提交','issues'));
+          }
+        }
+      } catch {result.textContent='原稿读取失败，请检查文件编码。';}
+    };
+    const trace=add(header,'details');
+    add(trace,'summary','原剧节拍 → 段镜证据 · 平台限制');
+    for (const b of project.beats) if (Array.isArray(b)) {
+      const refs=clips.flatMap(i=>i.audit.events.filter(e=>e[6]===b[0]).map(e=>`${i.title} · 镜${e[0]} ${e[1]}秒：${e[5]}`));
+      add(trace,'p',`${b[0]} ${b[1]} → ${refs.join('；')||'未覆盖'}`);
+    }
+    add(trace,'p',Object.keys(project.limits).length?JSON.stringify(project.limits):'未配置平台限制，提交前按实际入口核对。');
+    for (const m of project.media.values()) add(trace,'p',`${m.编号} · ${revision(m)} · ${m.时长}秒 · ${m.状态} ${m.核验||''}`);
+    if (project.trials.length) {
+      const trials=add(header,'details');
+      add(trials,'summary','项目试片记录 · 仅限所列条件');
+      for (const t of project.trials) if (Array.isArray(t)) add(trials,'p',t.join(' ｜ '));
+    }
+  }
+  emotionTracks(header,clips,assets);
+  pictureOverview(header,project);
+  const controls=add(header,'div',undefined,'filter');
+  const search=add(controls,'input');
+  search.placeholder='搜索资产名称或编号';
+  search.setAttribute('aria-label',search.placeholder);
+  search.addEventListener('input',()=>{
+    for (const d of main.querySelectorAll('section.assets details')) d.hidden=!d.textContent.includes(search.value.trim());
+  });
+  if (clips.length) {
+    const filter=add(controls,'select');
+    filter.setAttribute('aria-label','筛选片段');
+    for (const [key,label] of [['','全部片段'],['block','待修片段'],['high','高风险片段'],...[...assets].filter(([id])=>id.startsWith('C'))]) add(filter,'option',label).value=key;
+    filter.onchange=()=>{
+      for (const item of clips) {
+        const value=filter.value;
+        const visible=!value || (value==='block'?item.audit.errors.length:value==='high'?item.audit.ease<65:item.fields.资产?.includes(value));
+        item.card.hidden=item.navLink.hidden=!visible;
+      }
+    };
+  }
+  for (const group of groups) {
+    const asset = categories.includes(group.title);
+    const card = add(main,'section',undefined,asset?'assets':'scene');
+    const label = group.title+(asset?' · '+group.items.length:'');
+    anchor(card,label,card.className);
+    add(card,'h2',label);
+    if (asset) {
+      if (!group.items.length) add(card,'p',group.fields['说明']||'无独立资产');
+      for (const entry of group.items) {
+        const detail = add(card,'details');
+        add(detail,'summary',entry.title);
+        const keys=['依据','出现','设定','变化','备料','参考质检'];
+        if (entry.fields.免图原因) keys.push('免图原因');
+        if (group.title==='人物资产') keys.push('表演档案','声音档案');
+        facts(detail,entry.fields,keys);
+        for (const view of entry.views||[]) showPicture(detail,view);
+      }
+    } else {
+      facts(card,group.fields,['导演方案','空间','站位','素材']);
+      showReview(card,group.fields,group.items,'本场');
+      group.items.forEach(item=>renderClip(item,onlyBoard));
+    }
+  }
+  for (const item of clips) for (const link of item.backlinks||[]) {
+    link.href='#'+item.card.id;
+    link.onclick=()=>{const select=controls.querySelector('select');select.value='';select.onchange();};
+  }
+  for (const link of main.querySelectorAll('a[href^="#view-"]')) link.onclick=()=>{
+    search.value='';
+    search.dispatchEvent(new Event('input'));
+    const detail=document.getElementById(link.hash.slice(1))?.closest('details');
+    if (detail) detail.open=true;
+  };
+  for (const item of blocked) {
+    const link=add(problems,'a',item.title+' · '+item.audit.errors[0]);
+    link.href='#'+item.card.id;
+    link.onclick=()=>{const select=controls.querySelector('select');select.value='';select.onchange();};
+  }
+  if (clips.length) add(main,'footer','评分为设计审查，不是生成成功率。网页复算结构与时窗，无法代替实际核图、听音和验片。');
+  const links = [...nav.children];
+  function highlight() {
+    const active = links.filter(a=>!a.hidden&&document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<=80).pop() || links[0];
+    for (const a of links) {
+      if (a===active) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll',highlight,{passive:true});
+  highlight();
+}
+try {render(parse(source));}
+catch (error) {
+  add(main,'h2','制作单待检查');
+  add(main,'p',error.message,'check warn');
+  add(main,'pre',source);
+}
+</script>
+</body>
+</html>
