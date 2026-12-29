@@ -172,7 +172,7 @@ select,input{font:inherit;max-width:100%;border:1px solid var(--line);padding:6p
 - 主体锁：{"S001":["排练厅","西侧高窗"],"C001":["周薇","深蓝衬衫"],"C002":["林夏","浅黄卫衣"],"C003":["许舟","棕色夹克"]}
 - 参考复核：示例：四个计划槽，无实图；出图后核左右唇线、低马尾和窗口方向。
 - 参考裁决：图1只借窗门和光向；图2、图4分借两侧面貌与衣装；图3只借林夏的正面造型，不锁全身构图或垂臂姿势。表演按剧本。
-- 镜表：[[0,"A","A","三人中景","固定","浅弧排列，中间稍后","周薇问，林夏举手，许舟接话"]]
+- 镜表：[[0,"A","A","三人中景","固定","三个成年人站成浅弧","周薇问，林夏举手，许舟接话","眼平","同框让观众分清中间举手和右边接话的是两个人"]]
 - 视点表：[[1,"A","排练区正南侧朝北",{"C001":"右侧半身","C002":"正面半身","C003":"左侧半身"}]]
 - 声画轴：[[1,0,9,"运镜","A","摄影机固定",""],[1,0,0.8,"信息","S001","三个成年人站成浅弧","B01"],[1,2.3,2.6,"表情","C001","问完合唇",""],[1,2.6,3.6,"反应","C002","抿住嘴唇迟疑一拍","B02"],[1,3.6,4.8,"动作","C002","屈肘举起右手","B03"],[1,4.8,5.3,"反应","C003","目光从举起的手落到林夏脸上",""],[1,7.2,7.5,"表情","C003","说完合上嘴",""],[1,7.5,9,"反应","C002","缓缓呼出一口气，肩膀松下来","B04"]]
 - 动作锁：[[1,"C002","右手","","屈肘举起右手","右手停在耳旁"]]
@@ -203,7 +203,7 @@ select,input{font:inherit;max-width:100%;border:1px solid var(--line);padding:6p
 - 场记审：镜1位置、手别、服色和声序一致；许舟从看手到看脸只半秒，视线落点有风险，姿态视线计5，其余成立。
 - 生成审：镜1三人同屏，双声源易串口型。两句错开三秒，举手只看整体轮廓，不给手指特写。
 - 独立复审：通过：单助手示范。从原剧末句倒查，林夏为何松气？镜1先有许舟承诺，再松肩。若误把林夏当成第二个说话人，便与原剧相反；正文把第二句绑定画右许舟，林夏只举手、听和呼气。
-- 复审码：5c969d0a.64f9e0c8
+- 复审码：2fefb9ce.3b7a80d3
 - 连续检查：[10,10,5,10,10,10,10,10,10,10]
 - 风险项：["多人同屏"]
 - 降险方案：两侧人站稳，先试拍静音版检查右手轮廓，再逐句检查只有一人动嘴。
@@ -401,6 +401,13 @@ function promptErrors(text='',info) {
       errors.push(`镜${i+1} 整秒区间须从0开始连续覆盖全段，不可跳空、重叠或倒置`);
     if (info && (start!==info.shots[i]?.[0] || end!==(info.shots[i+1]?.[0]??limit)))
       errors.push(`镜${i+1} 起止时间与镜表不符`);
+    if (body.slice(m.index+m[0].length,cuts[i+1]?.index).trim())
+      errors.push(`镜${i+1} 须独占一行，不可在下一行续写正文`);
+    // 只查画面指令，忽略对白、合法的行首切入及连续运镜。
+    const visual=m[2].slice(range[0].length).replace(/<d>.*?<\/d>/g,'');
+    const rest=visual.replace(/^(?:画面|镜头)?(?:硬切至?|切至|切到|切回|切换到|切换至|反打|插入|切入)/,'');
+    if (/(?:镜头|画面|随后|接着|再|然后|转而|秒时?|[，。；：])\s*(?:硬切|切至|切到|切回|切换到|切换至|反打到|反打至)|(?:随后|接着|然后|再|秒|[。；])反打|(?:插入|切入)(?:一段|一个)?(?:特写|近景|反打镜头)/.test(rest))
+      errors.push(`镜${i+1} 疑似镜内切换，真实剪切请另起 Shot；连续拍摄请写明机路或焦点变化`);
     previousEnd=end;
   });
   if ([...retention.matchAll(/\[Shot (\d+)\]/g)].some(m=>+m[1]<1 || +m[1]>cuts.length)) errors.push('保留分析引用不存在的镜号');
@@ -580,14 +587,22 @@ function checkLayout(group) {
   } else group.layout=map;
   return errors;
 }
+const framing=text=>String(text).match(/大远景|远景|大全景|全景|中全景|中景|中近景|近景|大特写|特写/)?.[0];
 function checkShots(a,f,history,prev) {
   const cameras=a.map?.机位||{};
   if (!a.shots.length) a.errors.push('缺镜表');
   let last=-1;
-  for (const s of a.shots) {
-    if (!Array.isArray(s)||s.length!==7||!Number.isInteger(s[0])||s[0]<=last||s[0]>=a.seconds||
-        (last<0 && s[0]!==0)||!s.slice(1).every(clean)||![s[1],s[2]].every(id=>Object.hasOwn(cameras,id))) {
-      a.errors.push('镜表切点须从0按整秒递增且小于段长，机位与镜头说明须完整');continue;
+  for (const [i,s] of a.shots.entries()) {
+    const label=`镜${i+1} `;
+    if (!Array.isArray(s)||s.length!==9) {
+      a.errors.push(label+'镜表须为九列，旧稿补拍摄角度和切留动机后复评');continue;
+    }
+    if (!reviewed(s[8])||s[8]==='无') a.errors.push(label+'缺切入或留镜动机');
+    if (!framing(s[3])) a.errors.push(label+'缺起幅景别');
+    if (!/(平拍|平视|眼平|俯|仰|顶拍|鸟瞰|水平)/.test(s[7])) a.errors.push(label+'缺拍摄角度，机高不能代替俯仰');
+    if (!Number.isInteger(s[0])||s[0]<=last||s[0]>=a.seconds||
+        (last<0 && s[0]!==0)||!s.slice(1).every(concrete)||![s[1],s[2]].every(id=>Object.hasOwn(cameras,id))) {
+      a.errors.push(label+'镜表切点须从0按整秒递增且小于段长，机位与镜头说明须完整');continue;
     }
     last=s[0];
     const start=cameras[s[1]],end=cameras[s[2]];
@@ -956,6 +971,12 @@ function checkDirecting(a,f,assets,beats) {
     const n=i+1;
     if (s.slice(1,3).some(c=>!a.views.has(n+'|'+c))) a.errors.push(`镜${n} 缺视点`);
     if (!motion.has(n)||!content.has(n)) a.errors.push(`镜${n} 声画轴缺运镜或表演信息`);
+    if (s.length===9) {
+      for (const [j,type] of [[3,'景别'],[4,'运镜'],[5,'构图'],[7,'拍摄角度']])
+        if (concrete(s[j])) a.cues.push([n,s[j],type]);
+      if (!events.some(e=>e[0]===n&&e[3]==='运镜'&&e[5].includes(s[4])))
+        a.errors.push(`镜${n} 镜表运镜与声画轴不符：${s[4]}`);
+    }
     const mid=routes[n]??[],start=a.map?.机位[s[1]],end=a.map?.机位[s[2]];
     if (!start||!end||!Array.isArray(mid)||!mid.every(point)) {a.errors.push(`镜${n} 机路无效`);return;}
     if (s[4]==='固定'&&(mid.length||!equal(start,end))) a.errors.push(`镜${n} 固定机位不可改变朝向、机高或路径`);
@@ -1038,6 +1059,9 @@ function checkLocks(item,assets,onlyBoard) {
   for (const r of windows) {speech+=Math.max(0,r[3]-Math.max(last,r[2]));last=Math.max(last,r[3]);}
   const count=new Set(a.tracks.map(t=>t.m.文件)).size+a.slots.length;
   const moving=a.shots.filter(s=>s?.[4]!=='固定').length;
+  if (a.shots.length===1&&!moving&&/全景|远景/.test(a.shots[0]?.[3])&&
+      new Set(windows.filter(r=>r[6]==='出镜').map(r=>r[0])).size>1)
+    a.warnings.add('镜1 固定远全景多人接话：复核动作细节、口型与听者是否可读，在节奏复核说明留镜理由或改切反打');
   a.load=`同屏峰值 ${peak} 人 · 动作 ${moves.length} · 切镜 ${Math.max(0,a.shots.length-1)} · 非固定 ${moving} · 镜内机路 ${a.travel.toFixed(1)} 格 · 对白 ${speech.toFixed(1)} 秒 · 参考 ${count} · 遮挡${a.flags.has('遮挡')?'有':'未标'} · 手部接触 ${busy.filter(b=>b.object).length} 项`;
   if (peak>=3) a.flags.add('多人同屏');
   if (moves.length>a.seconds||a.shots.length>a.seconds/1.5||speech>a.seconds*.9) {
@@ -1134,6 +1158,7 @@ function checkFinal(item,project) {
   for (const [n,cue,type] of a.cues) {
     const text=(a.shotText[n-1]||'').replace(/<d>.*?<\/d>/gs,'');
     if (!text.includes(cue)) errors.push(`镜${n} 正文缺${type}证据：${cue}`);
+    else if (type==='景别'&&framing(text)!==framing(cue)) errors.push(`镜${n} 起幅景别与镜表不符：${cue}`);
   }
   a.shotText.forEach((text,i)=>{
     const visual=text.replace(/<d>.*?<\/d>/gs,'');
@@ -1429,7 +1454,11 @@ function proReview(card,item,onlyBoard) {
   a.shots.forEach((s,i)=>{
     if (!Array.isArray(s)) return;
     const end=a.shots[i+1]?.[0]??a.seconds;
-    add(layout,'p',`镜${i+1} · ${s[0]}–${end} 秒（${end-s[0]}秒） · ${s.slice(1).join(' / ')}`);
+    const range=Number.isInteger(s[0])&&Number.isInteger(end)?`${s[0]}.00s-${end}.00s`:'时间待核';
+    const views=a.cues.filter(([n,,kind])=>n===i+1&&kind==='机位').map(([,cue])=>cue);
+    add(layout,'strong',`[Shot ${i+1}] ${range} · ${s[1]} → ${s[2]} · ${views.join(' → ')}`);
+    add(layout,'p',`景别：${s[3]} · 角度：${s[7]||'待补'} · 运镜：${s[4]} · 构图：${s[5]}`);
+    add(layout,'p',`表演：${s[6]} · 切留动机：${s[8]||'待补'}`);
   });
   facts(layout,f,['物理核查','构图核查','节奏复核','情绪节拍','衔接类型','共持依据','过轴依据','转场依据'].filter(k=>f[k]));
   for (const k of ['入场状态','出场状态']) {

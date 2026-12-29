@@ -35,6 +35,47 @@ const multi = read('examples/dialogue15.md');
 assert(audit(multi.replace('[7,"B","B"', '[7.5,"B","B"')).some(e=>e.includes('整秒')));
 assert(audit(multi.replace('0.00s-7.00s','0.00s-6.00s').replace('7.00s-15.00s','6.00s-15.00s'))
   .some(e=>e.includes('镜表')));
+// Keep the ranges and the other shot intact. A stale review code alone is not a diagnosis.
+const reverse = read('examples/reverse.md');
+const editShot = (md,n,edit) => md.replace(new RegExp(`^\\[Shot ${n}\\].*$`,'m'),edit);
+const faults = [
+  [reverse,1,s=>s.replace('过肩中近景','过肩全景'), '景别'],
+  [reverse,2,s=>s.replace('眼平','俯拍'), '角度'],
+  [reverse,1,s=>s.replace('画左边缘','画右边缘'), '构图'],
+  [example,1,s=>s.replace('摄影机固定','摄影机缓推'), '运镜'],
+  [example,1,s=>s+'随后切至手部特写。', '另起'],
+  [example,1,s=>s+'镜头切换到房门。', '另起'],
+  [example,1,s=>s+'随后反打母亲近景。', '另起'],
+  [example,1,s=>s+'第3秒切至手腕特写。', '另起'],
+  [example,1,s=>s+'\n镜头继续拍摄。', '独占一行'],
+  [example,1,s=>s.replace('眼平','').replace('谁先上台？','眼平'), '角度'],
+  [multi,2,s=>s.replace('双人中近景','双人中景'), '景别'],
+];
+const missed=[];
+for (const [md,n,edit,reason] of faults) {
+  const changed=editShot(md,n,edit);
+  assert.notEqual(changed,md);
+  const errors=audit(changed);
+  if (!errors.some(e=>e.includes(`镜${n} `)&&e.includes(reason))) missed.push([n,reason,errors]);
+}
+assert.deepEqual(missed,[]);
+const changeRow = (md,fn) => md.replace(/^- 镜表：(.+)$/m,(_,json)=>{
+  const rows=JSON.parse(json);
+  fn(rows[0]);
+  return '- 镜表：'+JSON.stringify(rows);
+});
+assert(audit(changeRow(example,row=>row.splice(7))).some(e=>e.includes('九列')));
+assert(audit(changeRow(example,row=>row[8]='待核')).some(e=>e.includes('动机')));
+assert(audit(changeRow(example,row=>row[4]='跟拍')).some(e=>e.includes('运镜与声画轴')));
+assert(audit(changeRow(reverse,row=>row[3]='近景')).some(e=>e.includes('起幅景别')));
+assert(audit(changeRow(example,row=>row[7]='胸高')).some(e=>e.includes('拍摄角度，机高')));
+assert(audit(changeRow(example,row=>row[8]='保持同框看清递进反应')).some(e=>e.includes('分镜需复评')));
+const wide=api.parse(example.replaceAll('三人中景','三人全景'));
+api.auditProduction(wide.project,wide.groups,false);
+assert([...wide.groups.at(-1).items[0].audit.warnings].some(e=>e.includes('留镜理由')));
+assert(!audit(editShot(reverse,2,s=>s.replace('切至','反打，'))).some(e=>e.includes('另起')));
+assert(!audit(editShot(example,1,s=>s.replace('谁先上台？','随后切到哪？')+'焦点移到画左，不切镜。'))
+  .some(e=>e.includes('另起')));
 for (const name of fs.readdirSync(path.join(__dirname, '../examples')).filter(n=>n.endsWith('.md'))) {
   const md = read('examples/'+name);
   const issues = audit(md);
