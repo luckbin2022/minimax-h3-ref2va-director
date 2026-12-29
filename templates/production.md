@@ -120,13 +120,14 @@ subject_definitions:
 主体与参考来源
 
 summary:
-任务前缀与中文概述
+[reference generation] 6秒。任务前缀与中文概述
 
 retention_analysis:
 逐个标签的保留关系
 
 detailed_description:
-风格与逐镜描述
+画幅、风格与光线
+[Shot 1] 0.00s-6.00s 风格与逐镜描述
 
 overall_soundscape:
 环境及持续物理声

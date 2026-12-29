@@ -203,7 +203,7 @@ select,input{font:inherit;max-width:100%;border:1px solid var(--line);padding:6p
 - 场记审：镜1位置、手别、服色和声序一致；许舟从看手到看脸只半秒，视线落点有风险，姿态视线计5，其余成立。
 - 生成审：镜1三人同屏，双声源易串口型。两句错开三秒，举手只看整体轮廓，不给手指特写。
 - 独立复审：通过：单助手示范。从原剧末句倒查，林夏为何松气？镜1先有许舟承诺，再松肩。若误把林夏当成第二个说话人，便与原剧相反；正文把第二句绑定画右许舟，林夏只举手、听和呼气。
-- 复审码：5c969d0a.3b5ae8e2
+- 复审码：5c969d0a.64f9e0c8
 - 连续检查：[10,10,5,10,10,10,10,10,10,10]
 - 风险项：["多人同屏"]
 - 降险方案：两侧人站稳，先试拍静音版检查右手轮廓，再逐句检查只有一人动嘴。
@@ -236,7 +236,7 @@ retention_analysis:
 
 detailed_description:
 16:9 写实剧情片，傍晚柔光从西侧高窗斜照进来，背景是浅灰墙和关着的木门。
-[Shot 1] 在 &lt;Subject 1&gt; 内，摄影机固定在排练区正南侧朝北，眼平三人中景，前后人脸都清楚。三个成年人站成浅弧，双臂自然垂下。深蓝衬衫的 &lt;Subject 2&gt; 在画左朝右，浅黄卫衣的 &lt;Subject 3&gt; 在中间稍后朝南，目光偏向画左；棕色夹克的 &lt;Subject 4&gt; 在画右朝左看周薇。第0.8秒，&lt;Subject 2&gt; (S1) 看着林夏，用清亮的中音问：&lt;d&gt;[Chinese] 谁先上台？&lt;/d&gt; 另外两人闭口听。周薇问完合唇。&lt;Subject 3&gt; 抿住嘴唇迟疑一拍。第3.6秒，&lt;Subject 3&gt; 屈肘举起右手，右手停在耳旁，手与画左周薇之间露出一掌宽的灰墙。&lt;Subject 4&gt; 目光从举起的手落到林夏脸上。第5.3秒，&lt;Subject 4&gt; (S2) 用柔和的中低音说：&lt;d&gt;[Chinese] 我陪你上去。&lt;/d&gt; 许舟说完合上嘴。周薇一直安静地看着林夏。&lt;Subject 3&gt; 望向画右的许舟，缓缓呼出一口气，肩膀松下来，右手仍举在耳旁。三个人都留在原地。
+[Shot 1] 0.00s-9.00s 在 &lt;Subject 1&gt; 内，摄影机固定在排练区正南侧朝北，眼平三人中景，前后人脸都清楚。三个成年人站成浅弧，双臂自然垂下。深蓝衬衫的 &lt;Subject 2&gt; 在画左朝右，浅黄卫衣的 &lt;Subject 3&gt; 在中间稍后朝南，目光偏向画左；棕色夹克的 &lt;Subject 4&gt; 在画右朝左看周薇。第0.8秒，&lt;Subject 2&gt; (S1) 看着林夏，用清亮的中音问：&lt;d&gt;[Chinese] 谁先上台？&lt;/d&gt; 另外两人闭口听。周薇问完合唇。&lt;Subject 3&gt; 抿住嘴唇迟疑一拍。第3.6秒，&lt;Subject 3&gt; 屈肘举起右手，右手停在耳旁，手与画左周薇之间露出一掌宽的灰墙。&lt;Subject 4&gt; 目光从举起的手落到林夏脸上。第5.3秒，&lt;Subject 4&gt; (S2) 用柔和的中低音说：&lt;d&gt;[Chinese] 我陪你上去。&lt;/d&gt; 许舟说完合上嘴。周薇一直安静地看着林夏。&lt;Subject 3&gt; 望向画右的许舟，缓缓呼出一口气，肩膀松下来，右手仍举在耳旁。三个人都留在原地。
 
 overall_soundscape:
 排练厅里有很轻的混响，西窗外传来低而持续的远车声。
@@ -310,6 +310,7 @@ const headings = ['subject_definitions','summary','retention_analysis','detailed
 const clean = s=>typeof s==='string' && s.trim() && !/^(待核|未填写|待补|待评|待定|未知)$/.test(s.trim());
 const record = o=>o!==null && typeof o==='object' && !Array.isArray(o);
 const duration = f=>Number((f['时长']||'').replace(/秒$/,''));
+const validDuration = n=>Number.isInteger(n) && n>=4 && n<=15;
 const equal = (a,b)=>record(a)&&record(b)
   ? Object.keys(a).length===Object.keys(b).length && Object.keys(a).every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]))
   : JSON.stringify(a)===JSON.stringify(b);
@@ -359,7 +360,8 @@ function promptErrors(text='',info) {
   }
   const stated=summary.match(/(\d+(?:\.\d+)?)\s*秒/);
   const limit=info?.seconds??Number(stated?.[1]);
-  if (!(limit>=4&&limit<=15)) errors.push('未声明有效片长');
+  if (!validDuration(limit) || !stated || stated[1]!==String(limit))
+    errors.push('概述须用整秒声明本段时长（4–15秒），与制作单一致');
   if (info) {
     const map=info.mapping;
     for (const key of Object.keys(map)) if (!sources.includes(key)) errors.push('映射未引用 '+key);
@@ -379,7 +381,6 @@ function promptErrors(text='',info) {
       const slots=Object.keys(map).filter(k=>k.startsWith(type+' '));
       if (slots.some((_,i)=>!slots.includes(type+' '+(i+1)))) errors.push(type+' 上传编号不连续');
     }
-    if (!stated || Number(stated[1])!==info.seconds) errors.push('概述时长与制作单不符');
   }
   const cuts=[...body.matchAll(/^\[Shot (\d+)\]([^\n]*)/gm)];
   if (info) {
@@ -388,14 +389,19 @@ function promptErrors(text='',info) {
   }
   if (!cuts.length || cuts.length!==(body.match(/\[Shot /g)||[]).length || (info && cuts.length!==info.shots.length))
     errors.push('镜头数量或镜号换行有误');
-  let previous=-1;
+  let previousEnd=0;
   cuts.forEach((m,i)=>{
-    const at=m[2].match(/^ At (\d\d):([0-5]\d)\.(\d{3}),/);
-    const time=!i?0:at?Number(at[1])*60+Number(at[2])+Number(at[3])/1000:NaN;
-    if (m[1]!==String(i+1) || (!i && /^\s*At\b/.test(m[2])) || !(time>previous) || time>=limit ||
-        (info && Math.abs(time-info.shots[i]?.[0])>.0001))
-      errors.push('镜号、切点或时间范围错误：'+m[0].slice(0,28));
-    previous=time;
+    const range=m[2].match(/^ (0|[1-9]\d*)\.00s-([1-9]\d*)\.00s (?=\S)/);
+    if (m[1]!==String(i+1) || !range) {
+      errors.push(`镜${i+1} 行首须为 [Shot ${i+1}] 起秒.00s-止秒.00s 正文（含首镜）`);
+      return;
+    }
+    const start=Number(range[1]), end=Number(range[2]);
+    if (start!==previousEnd || end<=start || end>limit || (i===cuts.length-1 && end!==limit))
+      errors.push(`镜${i+1} 整秒区间须从0开始连续覆盖全段，不可跳空、重叠或倒置`);
+    if (info && (start!==info.shots[i]?.[0] || end!==(info.shots[i+1]?.[0]??limit)))
+      errors.push(`镜${i+1} 起止时间与镜表不符`);
+    previousEnd=end;
   });
   if ([...retention.matchAll(/\[Shot (\d+)\]/g)].some(m=>+m[1]<1 || +m[1]>cuts.length)) errors.push('保留分析引用不存在的镜号');
   if (/<d>|<\/d>/.test(sound+music+summary+definitions+retention)) errors.push('台词只能在详细描述中出现');
@@ -579,9 +585,9 @@ function checkShots(a,f,history,prev) {
   if (!a.shots.length) a.errors.push('缺镜表');
   let last=-1;
   for (const s of a.shots) {
-    if (!Array.isArray(s)||s.length!==7||!Number.isFinite(s[0])||s[0]<=last||s[0]>=a.seconds||
+    if (!Array.isArray(s)||s.length!==7||!Number.isInteger(s[0])||s[0]<=last||s[0]>=a.seconds||
         (last<0 && s[0]!==0)||!s.slice(1).every(clean)||![s[1],s[2]].every(id=>Object.hasOwn(cameras,id))) {
-      a.errors.push('镜表切点、机位或镜头说明无效');continue;
+      a.errors.push('镜表切点须从0按整秒递增且小于段长，机位与镜头说明须完整');continue;
     }
     last=s[0];
     const start=cameras[s[1]],end=cameras[s[2]];
@@ -1191,7 +1197,8 @@ function auditProduction(project,groups,onlyBoard) {
       if (!['定稿','草稿','示例'].includes(f.状态)) errors.push('缺少有效出稿状态');
       if ((f.状态==='示例')!==(project.fields.状态==='示例')) delivery.push('示例不可当作生产素材');
       if (/(须返修|待核)/.test(f.成片复检||'')) errors.push('成片仍待验收或返修');
-      if (!(a.seconds>=4 && a.seconds<=15)) errors.push('时长须在 4–15 秒');
+      if (!validDuration(a.seconds) || !/^(?:[4-9]|1[0-5])秒?$/.test(f.时长))
+        errors.push('时长须为 4–15 整秒，不写小数');
       const fromOK=checkState(a.from,a,f,assets),toOK=checkState(a.to,a,f,assets);
       a.stateOK=fromOK&&toOK;
       if (a.stateOK) {
@@ -1419,7 +1426,11 @@ function proReview(card,item,onlyBoard) {
   add(layout,'summary','俯视图 · 镜表 · 动作与状态台账');
   floorPlan(layout,a);
   for (const text of a.projections) add(layout,'p',text,'legend');
-  for (const s of a.shots) if (Array.isArray(s)) add(layout,'p',s[0]+' 秒 · '+s.slice(1).join(' / '));
+  a.shots.forEach((s,i)=>{
+    if (!Array.isArray(s)) return;
+    const end=a.shots[i+1]?.[0]??a.seconds;
+    add(layout,'p',`镜${i+1} · ${s[0]}–${end} 秒（${end-s[0]}秒） · ${s.slice(1).join(' / ')}`);
+  });
   facts(layout,f,['物理核查','构图核查','节奏复核','情绪节拍','衔接类型','共持依据','过轴依据','转场依据'].filter(k=>f[k]));
   for (const k of ['入场状态','出场状态']) {
     add(layout,'strong',k);
@@ -1591,9 +1602,9 @@ function render({project,groups}) {
   const issues=auditProduction(project,groups,onlyBoard);
   const blocked=clips.filter(i=>i.audit.errors.length);
   const assets=new Map(groups.filter(g=>categories.includes(g.title)).flatMap(g=>g.items.map(i=>[i.title.split(' ')[0],i.title])));
-  const durations = clips.map(c=>Number((c.fields['时长']||'').replace(/秒$/,'')));
-  const total = durations.every(n=>n>=4 && n<=15) ?
-    `${Number(durations.reduce((a,b)=>a+b,0).toFixed(3))} 秒` : '时长待核';
+  const durations = clips.map(c=>duration(c.fields));
+  const total = durations.every(validDuration) ?
+    `${durations.reduce((a,b)=>a+b,0)} 秒` : '时长待核';
   const stats = groups.filter(g=>categories.includes(g.title)).map(g=>g.title.slice(0,2)+' '+g.items.length);
   document.getElementById('count').textContent = [stats.join(' · '),clips.length?`${scenes.length} 场 · ${clips.length} 段 · ${total}`:''].filter(Boolean).join('\n');
   document.title = `${project.title} | H3 连戏制作单`;

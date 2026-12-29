@@ -195,7 +195,7 @@ select,input{font:inherit;max-width:100%;border:1px solid var(--line);padding:6p
 - 场记审：镜1→镜2低头幅度和手位不变，镜2不重复吸气。第7秒同一声音可能被模型分成两口气，声音项计5，其他九项按文字连续。
 - 生成审：镜1、镜2均为双人固定机位，无手部交接和抢话；两镜须逐帧核对嘴形，风险表不另造跨切类别。
 - 独立复审：通过：单助手示范。从原剧倒查“就是问你吃饭了没有。”是谁说的？是陆川转述，不是父亲入声。两镜同为陆川，切点两边拼回一整句；再查陆青是否提前笑，声画轴将松眉留到收音后。
-- 复审码：2557768c.72d0e030
+- 复审码：2557768c.3a760c56
 - 连续检查：[10,10,10,10,10,10,5,10,10,10]
 - 风险项：[]
 - 降险方案：先连读整句定第7秒切点，试片时单听“话，就是”是否断气或重字，再看两个嘴形。若断声，保留原话，按实际录音重排两窗和切点。
@@ -226,8 +226,8 @@ retention_analysis:
 
 detailed_description:
 16:9 写实剧情片，深夜，走廊南侧顶灯投下冷白柔光，眼下留一层淡影。
-[Shot 1] 在 &lt;Subject 1&gt; 内，摄影机固定在长椅正南侧朝北，坐姿眼平双人中景。姐弟并排坐在长椅上，面朝南，双手各自搭在腿上。浅蓝护墙带横过椅背上方，画右白门关着。画左穿灰绿圆领衫的 &lt;Subject 2&gt; 望着脚前地面，画右穿米白开衫的 &lt;Subject 3&gt; 低着头，眉心收紧，闭口看着膝头。&lt;Subject 2&gt; 轻吸一口气。第1.5秒，&lt;Subject 2&gt; (S1) 用略沙的中低音轻声说，唤过姐姐后停半秒再往下说：&lt;d&gt;[Chinese] 姐，爸醒来以后跟我说的第一句话，&lt;scenetrans&gt;&lt;/d&gt;
-[Shot 2] At 00:07.000, 切至 &lt;Subject 1&gt; 的长椅西南侧朝东北，摄影机固定，平视双人中近景。椅背和护墙带向画右远处延伸。画左近处的 &lt;Subject 2&gt; 仍垂着眼，画右稍远的 &lt;Subject 3&gt; 仍低头闭口听，两张脸同时清楚。切镜时声音不断，音量和气息不变。第7秒，&lt;Subject 2&gt; (S1) 紧接上半句话，在问到姐姐时语速稍缓：&lt;d&gt;[Chinese] &lt;scenetrans&gt;就是问你吃饭了没有。&lt;/d&gt; 第10.5秒，&lt;Subject 2&gt; 末字落下才合唇。静了半秒，&lt;Subject 3&gt; 眉头松开，嘴角慢慢弯起来，低着头无声地笑到镜尾。
+[Shot 1] 0.00s-7.00s 在 &lt;Subject 1&gt; 内，摄影机固定在长椅正南侧朝北，坐姿眼平双人中景。姐弟并排坐在长椅上，面朝南，双手各自搭在腿上。浅蓝护墙带横过椅背上方，画右白门关着。画左穿灰绿圆领衫的 &lt;Subject 2&gt; 望着脚前地面，画右穿米白开衫的 &lt;Subject 3&gt; 低着头，眉心收紧，闭口看着膝头。&lt;Subject 2&gt; 轻吸一口气。第1.5秒，&lt;Subject 2&gt; (S1) 用略沙的中低音轻声说，唤过姐姐后停半秒再往下说：&lt;d&gt;[Chinese] 姐，爸醒来以后跟我说的第一句话，&lt;scenetrans&gt;&lt;/d&gt;
+[Shot 2] 7.00s-15.00s 切至 &lt;Subject 1&gt; 的长椅西南侧朝东北，摄影机固定，平视双人中近景。椅背和护墙带向画右远处延伸。画左近处的 &lt;Subject 2&gt; 仍垂着眼，画右稍远的 &lt;Subject 3&gt; 仍低头闭口听，两张脸同时清楚。切镜时声音不断，音量和气息不变。第7秒，&lt;Subject 2&gt; (S1) 紧接上半句话，在问到姐姐时语速稍缓：&lt;d&gt;[Chinese] &lt;scenetrans&gt;就是问你吃饭了没有。&lt;/d&gt; 第10.5秒，&lt;Subject 2&gt; 末字落下才合唇。静了半秒，&lt;Subject 3&gt; 眉头松开，嘴角慢慢弯起来，低着头无声地笑到镜尾。
 
 overall_soundscape:
 走廊尽头的通风声很低，两镜连续，室内混响短而轻。
@@ -301,6 +301,7 @@ const headings = ['subject_definitions','summary','retention_analysis','detailed
 const clean = s=>typeof s==='string' && s.trim() && !/^(待核|未填写|待补|待评|待定|未知)$/.test(s.trim());
 const record = o=>o!==null && typeof o==='object' && !Array.isArray(o);
 const duration = f=>Number((f['时长']||'').replace(/秒$/,''));
+const validDuration = n=>Number.isInteger(n) && n>=4 && n<=15;
 const equal = (a,b)=>record(a)&&record(b)
   ? Object.keys(a).length===Object.keys(b).length && Object.keys(a).every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]))
   : JSON.stringify(a)===JSON.stringify(b);
@@ -350,7 +351,8 @@ function promptErrors(text='',info) {
   }
   const stated=summary.match(/(\d+(?:\.\d+)?)\s*秒/);
   const limit=info?.seconds??Number(stated?.[1]);
-  if (!(limit>=4&&limit<=15)) errors.push('未声明有效片长');
+  if (!validDuration(limit) || !stated || stated[1]!==String(limit))
+    errors.push('概述须用整秒声明本段时长（4–15秒），与制作单一致');
   if (info) {
     const map=info.mapping;
     for (const key of Object.keys(map)) if (!sources.includes(key)) errors.push('映射未引用 '+key);
@@ -370,7 +372,6 @@ function promptErrors(text='',info) {
       const slots=Object.keys(map).filter(k=>k.startsWith(type+' '));
       if (slots.some((_,i)=>!slots.includes(type+' '+(i+1)))) errors.push(type+' 上传编号不连续');
     }
-    if (!stated || Number(stated[1])!==info.seconds) errors.push('概述时长与制作单不符');
   }
   const cuts=[...body.matchAll(/^\[Shot (\d+)\]([^\n]*)/gm)];
   if (info) {
@@ -379,14 +380,19 @@ function promptErrors(text='',info) {
   }
   if (!cuts.length || cuts.length!==(body.match(/\[Shot /g)||[]).length || (info && cuts.length!==info.shots.length))
     errors.push('镜头数量或镜号换行有误');
-  let previous=-1;
+  let previousEnd=0;
   cuts.forEach((m,i)=>{
-    const at=m[2].match(/^ At (\d\d):([0-5]\d)\.(\d{3}),/);
-    const time=!i?0:at?Number(at[1])*60+Number(at[2])+Number(at[3])/1000:NaN;
-    if (m[1]!==String(i+1) || (!i && /^\s*At\b/.test(m[2])) || !(time>previous) || time>=limit ||
-        (info && Math.abs(time-info.shots[i]?.[0])>.0001))
-      errors.push('镜号、切点或时间范围错误：'+m[0].slice(0,28));
-    previous=time;
+    const range=m[2].match(/^ (0|[1-9]\d*)\.00s-([1-9]\d*)\.00s (?=\S)/);
+    if (m[1]!==String(i+1) || !range) {
+      errors.push(`镜${i+1} 行首须为 [Shot ${i+1}] 起秒.00s-止秒.00s 正文（含首镜）`);
+      return;
+    }
+    const start=Number(range[1]), end=Number(range[2]);
+    if (start!==previousEnd || end<=start || end>limit || (i===cuts.length-1 && end!==limit))
+      errors.push(`镜${i+1} 整秒区间须从0开始连续覆盖全段，不可跳空、重叠或倒置`);
+    if (info && (start!==info.shots[i]?.[0] || end!==(info.shots[i+1]?.[0]??limit)))
+      errors.push(`镜${i+1} 起止时间与镜表不符`);
+    previousEnd=end;
   });
   if ([...retention.matchAll(/\[Shot (\d+)\]/g)].some(m=>+m[1]<1 || +m[1]>cuts.length)) errors.push('保留分析引用不存在的镜号');
   if (/<d>|<\/d>/.test(sound+music+summary+definitions+retention)) errors.push('台词只能在详细描述中出现');
@@ -570,9 +576,9 @@ function checkShots(a,f,history,prev) {
   if (!a.shots.length) a.errors.push('缺镜表');
   let last=-1;
   for (const s of a.shots) {
-    if (!Array.isArray(s)||s.length!==7||!Number.isFinite(s[0])||s[0]<=last||s[0]>=a.seconds||
+    if (!Array.isArray(s)||s.length!==7||!Number.isInteger(s[0])||s[0]<=last||s[0]>=a.seconds||
         (last<0 && s[0]!==0)||!s.slice(1).every(clean)||![s[1],s[2]].every(id=>Object.hasOwn(cameras,id))) {
-      a.errors.push('镜表切点、机位或镜头说明无效');continue;
+      a.errors.push('镜表切点须从0按整秒递增且小于段长，机位与镜头说明须完整');continue;
     }
     last=s[0];
     const start=cameras[s[1]],end=cameras[s[2]];
@@ -1182,7 +1188,8 @@ function auditProduction(project,groups,onlyBoard) {
       if (!['定稿','草稿','示例'].includes(f.状态)) errors.push('缺少有效出稿状态');
       if ((f.状态==='示例')!==(project.fields.状态==='示例')) delivery.push('示例不可当作生产素材');
       if (/(须返修|待核)/.test(f.成片复检||'')) errors.push('成片仍待验收或返修');
-      if (!(a.seconds>=4 && a.seconds<=15)) errors.push('时长须在 4–15 秒');
+      if (!validDuration(a.seconds) || !/^(?:[4-9]|1[0-5])秒?$/.test(f.时长))
+        errors.push('时长须为 4–15 整秒，不写小数');
       const fromOK=checkState(a.from,a,f,assets),toOK=checkState(a.to,a,f,assets);
       a.stateOK=fromOK&&toOK;
       if (a.stateOK) {
@@ -1410,7 +1417,11 @@ function proReview(card,item,onlyBoard) {
   add(layout,'summary','俯视图 · 镜表 · 动作与状态台账');
   floorPlan(layout,a);
   for (const text of a.projections) add(layout,'p',text,'legend');
-  for (const s of a.shots) if (Array.isArray(s)) add(layout,'p',s[0]+' 秒 · '+s.slice(1).join(' / '));
+  a.shots.forEach((s,i)=>{
+    if (!Array.isArray(s)) return;
+    const end=a.shots[i+1]?.[0]??a.seconds;
+    add(layout,'p',`镜${i+1} · ${s[0]}–${end} 秒（${end-s[0]}秒） · ${s.slice(1).join(' / ')}`);
+  });
   facts(layout,f,['物理核查','构图核查','节奏复核','情绪节拍','衔接类型','共持依据','过轴依据','转场依据'].filter(k=>f[k]));
   for (const k of ['入场状态','出场状态']) {
     add(layout,'strong',k);
@@ -1582,9 +1593,9 @@ function render({project,groups}) {
   const issues=auditProduction(project,groups,onlyBoard);
   const blocked=clips.filter(i=>i.audit.errors.length);
   const assets=new Map(groups.filter(g=>categories.includes(g.title)).flatMap(g=>g.items.map(i=>[i.title.split(' ')[0],i.title])));
-  const durations = clips.map(c=>Number((c.fields['时长']||'').replace(/秒$/,'')));
-  const total = durations.every(n=>n>=4 && n<=15) ?
-    `${Number(durations.reduce((a,b)=>a+b,0).toFixed(3))} 秒` : '时长待核';
+  const durations = clips.map(c=>duration(c.fields));
+  const total = durations.every(validDuration) ?
+    `${durations.reduce((a,b)=>a+b,0)} 秒` : '时长待核';
   const stats = groups.filter(g=>categories.includes(g.title)).map(g=>g.title.slice(0,2)+' '+g.items.length);
   document.getElementById('count').textContent = [stats.join(' · '),clips.length?`${scenes.length} 场 · ${clips.length} 段 · ${total}`:''].filter(Boolean).join('\n');
   document.title = `${project.title} | H3 连戏制作单`;
