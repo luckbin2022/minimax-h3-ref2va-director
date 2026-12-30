@@ -16,7 +16,7 @@ function mimeOf(file,bytes) {
   throw Error('图片格式与扩展名不符或不完整：'+file);
 }
 
-function build(source,dir) {
+function build(source,dir,cardPaths=[]) {
   const names=new Set(fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.isFile()).map(e=>e.name));
   const files=new Set(), ids=new Set(), missing=[], images={};
   let inPrompt=false;
@@ -55,18 +55,31 @@ function build(source,dir) {
   if (!template.includes(marker)||template.split('@@PRODUCTION_MD@@').length!==2) throw Error('报告模板不匹配');
   const escaped=md.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const data=JSON.stringify(images).replaceAll('<','\\u003c');
-  const html=template.replace(marker,()=>marker.replace('{}',()=>data)).replace('@@PRODUCTION_MD@@',()=>escaped);
+  const cardNames=new Set();
+  const cards=cardPaths.map(filename=>{
+    const file=path.basename(filename);
+    if (!fs.lstatSync(filename).isFile() || cardNames.has(file.toLowerCase()) ||
+        !/^[^<>:"/\\|?*\x00-\x1f]+\.(png|jpe?g|webp)$/i.test(file)) throw Error('设定卡无效或重名：'+file);
+    cardNames.add(file.toLowerCase());
+    const bytes=fs.readFileSync(filename);
+    return {file,mime:mimeOf(file,bytes),base64:bytes.toString('base64')};
+  });
+  const cardMarker='<script id="source-cards" type="application/json">[]</script>';
+  if (!template.includes(cardMarker)) throw Error('缺少设定卡节点');
+  const html=template.replace('@@PRODUCTION_MD@@',()=>escaped)
+    .replace(marker,()=>marker.replace('{}',()=>data))
+    .replace(cardMarker,()=>cardMarker.replace('[]',()=>JSON.stringify(cards).replaceAll('<','\\u003c')));
   return {md,html,count,missing};
 }
 
 module.exports={build};
 if (require.main===module) {
-  const [input,dir,output]=process.argv.slice(2);
+  const [input,dir,output,...cards]=process.argv.slice(2);
   if (!input||!dir||!output?.endsWith('.md'))
     throw Error('用法：node scripts/embed-images.cjs 制作单.md 原图目录 新版制作单.md');
   const report=output.slice(0,-3)+'.html';
   if ([output,report].some(f=>fs.existsSync(f))) throw Error('目标已存在，请递增版本，不覆盖历史');
-  const {md,html,count,missing}=build(fs.readFileSync(input,'utf8'),dir);
+  const {md,html,count,missing}=build(fs.readFileSync(input,'utf8'),dir,cards);
   fs.writeFileSync(output,md,{flag:'wx'});
   try { fs.writeFileSync(report,html,{flag:'wx'}); }
   catch (error) { fs.unlinkSync(output); throw error; }

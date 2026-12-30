@@ -76,6 +76,7 @@ select,input{font:inherit;max-width:100%;border:1px solid var(--line);padding:6p
 .thumb{aspect-ratio:1;display:grid;place-items:center;background:#e6eee9;color:var(--pine);font:600 13px system-ui;border-radius:8px;overflow:hidden}
 .picture button.thumb{width:100%;padding:0;border:1px solid var(--line);cursor:zoom-in}
 .picture button.thumb:disabled{cursor:default;color:var(--dim)}
+.picture.source-card{grid-template-columns:min(34%,175px) minmax(0,1fr);align-items:center}
 .thumb img{width:100%;height:100%;min-height:0;object-fit:contain}
 #viewer{max-width:95vw;max-height:95vh;border:0;border-radius:12px;padding:14px;color:var(--pine)}
 #viewer::backdrop{background:#0d211fce}
@@ -95,6 +96,7 @@ select,input{font:inherit;max-width:100%;border:1px solid var(--line);padding:6p
 </head>
 <body>
 <script id="embedded-pictures" type="application/json">{}</script>
+<script id="source-cards" type="application/json">[]</script>
 <dialog id="viewer" aria-labelledby="viewer-label">
  <img alt="">
  <div class="row"><strong id="viewer-label"></strong><a download>下载原图</a><button type="button">关闭</button></div>
@@ -434,7 +436,7 @@ N/A
 </textarea>
 <div class="layout">
  <aside>
-  <div class="brand"><span class="mark">H3</span>连戏导演 · 4.3</div>
+  <div class="brand"><span class="mark">H3</span>连戏导演 · 4.4</div>
   <div id="count">Ref2VA · 离线制作单</div>
   <nav aria-label="资产、场景与片段"></nav>
  </aside>
@@ -1736,6 +1738,18 @@ function showPicture(parent,entry) {
     bindCopy(button,text,add(body,'span','','message'),'已复制图片提示词');
   }
 }
+function sourceCards(header) {
+  const cards=JSON.parse(document.getElementById('source-cards').textContent);
+  for (const data of cards) {
+    const entry={id:'原设定卡',p:{文件:data.file,视角:'仅供核对'}};
+    const row=add(header,'div',undefined,'picture source-card');
+    if (!loadEmbedded(entry,data)) {add(row,'p','设定卡无法读取，请重新同步','issues');continue;}
+    thumbnail(row,entry);
+    const label=add(row,'div');
+    add(label,'strong','原设定卡 · '+data.file);
+    add(label,'p','点击放大或下载。仅作对照，不占分段上传槽。');
+  }
+}
 function pictureOverview(header,project) {
   const all=[...project.pictures.values()];
   if (!all.length) return;
@@ -1873,6 +1887,7 @@ function render({project,groups}) {
   const draft=project.fields.状态!=='定稿'||issues.length||blocked.length||clips.some(c=>c.fields.状态!=='定稿');
   flag(top,draft&&project.fields.状态!=='示例'?'草稿':project.fields.状态);
   add(header,'h1',project.title);
+  sourceCards(header);
   add(header,'p',project.fields['说明']);
   if (clips.length) add(header,'p',`${project.fields.画幅||'画幅待核'} · ${project.fields.审查方式||'审查方式待核'} · 技术检查${draft?'未定稿':'通过，仍须核片'}`,'legend');
   for (const e of issues) add(header,'p',e,'issues');
